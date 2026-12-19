@@ -2,6 +2,7 @@
 
 | Release Date | Version | Change(s) |
 | :--- | :----: | :---- |
+| 19.12.2026 | 3.5.0.7 | `Get-DkimSignerDomain` can filter by `-Domain` or by `-PrivateKeyFile` / `-Key`. |
 | 19.12.2026 | 3.5.0.5 | `Set-DkimSignerDomain` checks that the private key file exists and contains a key before it writes the domain, and reports an error that names the domain and the key path. `New-DkimSignerDomain` and `Add-DkimSignerDomain` are aliases of that command. |
 | 19.12.2026 | 3.5.0.2 | Fix: `Install-DkimSigner` from an extracted module folder failed with `Missing --zip.` after stopping transport. Package cleanup and discard no longer require a zip path. Fix: `Uninstall-DkimSigner` finds the `Exchange DkimSigner` agent, disables it, and then uninstalls it. |
 | 18.12.2026 | 3.5.0.0 | 3.4.0 was the Windows Forms tool plus the Exchange agent. 3.5.0.0 targets Exchange Server SE, replaces the GUI with the `DkimSigner` PowerShell module, and adds tests, CI, package hashes, key-folder permissions, and safer settings reload. Also (at least in dreams) we make fork on maintaniner

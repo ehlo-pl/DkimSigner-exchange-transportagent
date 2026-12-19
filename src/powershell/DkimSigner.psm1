@@ -164,15 +164,44 @@ function Import-DkimSignerConfig {
     ConvertFrom-DkimSignerLines (Invoke-DkimSignerCli $arguments)
 }
 
+function Test-DkimSignerFilter {
+    param(
+        [string]$Value,
+        [string[]]$Filters
+    )
+
+    if (-not $Filters -or $Filters.Count -eq 0) { return $true }
+    foreach ($filter in $Filters) {
+        if ([string]::IsNullOrWhiteSpace($filter)) { continue }
+        if ($filter.IndexOfAny(@([char]'*', [char]'?')) -ge 0) {
+            if ($Value -like $filter) { return $true }
+        }
+        elseif ([string]::Equals($Value, $filter, [StringComparison]::OrdinalIgnoreCase)) {
+            return $true
+        }
+        elseif ([string]::Equals([IO.Path]::GetFileName($Value), [IO.Path]::GetFileName($filter), [StringComparison]::OrdinalIgnoreCase)) {
+            return $true
+        }
+    }
+    return $false
+}
+
 function Get-DkimSignerDomain {
     [CmdletBinding(SupportsShouldProcess = $true)]
-    param([string]$Root)
+    param(
+        [string[]]$Domain,
+        [Alias('Key')]
+        [string[]]$PrivateKeyFile,
+        [string]$Root
+    )
 
     $rootPath = Get-DkimSignerRoot $Root
     if (-not $PSCmdlet.ShouldProcess($rootPath, 'Get DKIM Signer domains') -and -not $WhatIfPreference) { return }
     foreach ($line in (Invoke-DkimSignerCli @('domain', 'list', '--root', $rootPath))) {
         if ([string]::IsNullOrWhiteSpace($line)) { continue }
         $parts = $line -split "`t", 3
+        if (-not (Test-DkimSignerFilter -Value $parts[0] -Filters $Domain)) { continue }
+        if (-not (Test-DkimSignerFilter -Value $parts[2] -Filters $PrivateKeyFile)) { continue }
         [pscustomobject]@{
             Domain = $parts[0]
             Selector = $parts[1]
@@ -208,7 +237,7 @@ function Set-DkimSignerDomain {
     }
     if (-not $PSCmdlet.ShouldProcess($Domain, 'Set DKIM Signer domain')) { return }
     Invoke-DkimSignerCli @('domain', 'set', '--root', $rootPath, '--domain', $Domain, '--selector', $Selector, '--key', $PrivateKeyFile) | Out-Null
-    Get-DkimSignerDomain -Root $rootPath | Where-Object { $_.Domain -eq $Domain }
+    Get-DkimSignerDomain -Root $rootPath -Domain $Domain
 }
 
 Set-Alias -Name New-DkimSignerDomain -Value Set-DkimSignerDomain
