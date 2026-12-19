@@ -2,6 +2,7 @@
 
 | Release Date | Version | Change(s) |
 | :--- | :----: | :---- |
+| 19.12.2026 | 3.5.0.2 | Fix: `Install-DkimSigner` from an extracted module folder failed with `Missing --zip.` after stopping transport. Package cleanup and discard no longer require a zip path. Fix: `Uninstall-DkimSigner` finds the `Exchange DkimSigner` agent, disables it, and then uninstalls it. |
 | 18.12.2026 | 3.5.0.0 | 3.4.0 was the Windows Forms tool plus the Exchange agent. 3.5.0.0 targets Exchange Server SE, replaces the GUI with the `DkimSigner` PowerShell module, and adds tests, CI, package hashes, key-folder permissions, and safer settings reload. Also (at least in dreams) we make fork on maintaniner
 | 04.2022 | 3.4.0 | Last release of [Pro/dkim-exchange](https://github.com/Pro/dkim-exchange). Use this version for Exchange 2019, 2016 CU13 and later, or 2013 CU23 and later. |
 | 12.10.2021 | 3.3.4 | New: Added support for Exchange 2016 CU22 (thanks [MisterSausage](https://github.com/MisterSausage))<br>New: Added support for Exchange 2019 CU11 (thanks [MisterSausage](https://github.com/MisterSausage)) |

@@ -9,6 +9,8 @@ Uninstall-DkimSigner -RemoveFiles
 
 Without `-RemoveFiles`, the agent is unregistered and the program folder stays, including `keys`.
 
+`Uninstall-DkimSigner` finds the `Exchange DkimSigner` transport agent, runs `Disable-TransportAgent`, then `Uninstall-TransportAgent`, and restarts `MSExchangeTransport`.
+
 `Uninstall-DkimSigner -WhatIf` shows the uninstall and does not change the agent, the service, or the files.
 
 `Programs and Features` runs the same uninstall. Keys under `C:\Program Files\Exchange DkimSigner\keys` are removed when the program folder is removed.

@@ -6,6 +6,8 @@
     Used by both local builds and the GitHub Actions workflow. Needs Visual Studio 2022 or its
     Build Tools, the .NET Framework 4.8 targeting pack and the .NET SDK (to run the tests).
 
+    If the git branch is b<major>.<minor>.<build>.<revision> and that version is newer than the
+    assembly and PowerShell module versions, those source versions are updated first.
     Earlier output is removed first, so files from older dependency versions can't end up in the zips.
     After the build, MSTest and Pester run unless -SkipTests is set. Pester 5 tests the PowerShell commands.
     A Release build creates in -OutputPath:
@@ -25,6 +27,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+. (Join-Path $PSScriptRoot 'version.ps1')
+Update-DkimSignerVersionFromBranch -Root $root
 
 # MSBuild from the PATH (GitHub Actions, developer prompt), otherwise from Visual Studio
 $msbuild = (Get-Command msbuild.exe -ErrorAction SilentlyContinue | Select-Object -First 1).Source

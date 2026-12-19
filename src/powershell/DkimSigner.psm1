@@ -282,6 +282,27 @@ function Get-DkimSignerExchangeDnsServer {
     return @($service.InternalDNSServers | ForEach-Object { "$_" } | Where-Object { $_ })
 }
 
+function Get-DkimSignerRegisteredAgent {
+    $agentName = [Configuration.DkimSigner.Constants]::DkimSignerAgentName
+    foreach ($candidate in @(Get-TransportAgent -ErrorAction Stop)) {
+        if ($null -eq $candidate) { continue }
+        $name = [string]$candidate.Name
+        $identity = [string]$candidate.Identity
+        if ([string]::Equals($name, $agentName, [StringComparison]::OrdinalIgnoreCase) -or
+            [string]::Equals($identity, $agentName, [StringComparison]::OrdinalIgnoreCase)) {
+            return $candidate
+        }
+    }
+}
+
+function Get-DkimSignerRegisteredAgentIdentity {
+    param($Agent)
+
+    if ($Agent -and $Agent.Identity) { return $Agent.Identity }
+    if ($Agent -and $Agent.Name) { return $Agent.Name }
+    return [Configuration.DkimSigner.Constants]::DkimSignerAgentName
+}
+
 function Get-DkimSignerModuleSource {
     param([string]$Path)
 
@@ -367,12 +388,13 @@ function Install-DkimSigner {
         }
 
         $agentName = [Configuration.DkimSigner.Constants]::DkimSignerAgentName
-        $agent = Get-TransportAgent | Where-Object { $_.Identity -eq $agentName }
+        $agent = Get-DkimSignerRegisteredAgent
         if (-not $agent) {
             $dll = Join-Path $rootPath ([Configuration.DkimSigner.Constants]::DkimSignerAgentDll)
             Install-TransportAgent -Name $agentName -TransportAgentFactory 'Exchange.DkimSigner.DkimSigningRoutingAgentFactory' -AssemblyPath $dll -Confirm:$false
+            $agent = Get-DkimSignerRegisteredAgent
         }
-        Enable-TransportAgent -Identity $agentName -Confirm:$false
+        Enable-TransportAgent -Identity (Get-DkimSignerRegisteredAgentIdentity $agent) -Confirm:$false
 
         $version = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $rootPath 'DkimSigner.Cli.dll')).ProductVersion
         $uninstall = "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\$agentName"
@@ -409,10 +431,11 @@ function Uninstall-DkimSigner {
     if (-not $PSCmdlet.ShouldProcess($rootPath, $action)) { return }
 
     $agentName = [Configuration.DkimSigner.Constants]::DkimSignerAgentName
-    $agent = Get-TransportAgent | Where-Object { $_.Identity -eq $agentName }
+    $agent = Get-DkimSignerRegisteredAgent
     if ($agent) {
-        Disable-TransportAgent -Identity $agentName -Confirm:$false
-        Uninstall-TransportAgent -Identity $agentName -Confirm:$false
+        $identity = Get-DkimSignerRegisteredAgentIdentity $agent
+        Disable-TransportAgent -Identity $identity -Confirm:$false
+        Uninstall-TransportAgent -Identity $identity -Confirm:$false
     }
 
     Restart-Service -Name MSExchangeTransport -ErrorAction Stop

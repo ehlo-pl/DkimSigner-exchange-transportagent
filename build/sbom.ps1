@@ -7,7 +7,7 @@
     package.ps1 calls this after the module folder is staged.
 
 .EXAMPLE
-    .\build\sbom.ps1 -ModulePath C:\stage\DkimSigner -Version 3.5.4.6 -OutputFile C:\stage\DkimSigner\dkim-exchange-3.5.4.6.cdx.json
+    .\build\sbom.ps1 -ModulePath C:\stage\DkimSigner -Version 3.5.0.2 -OutputFile C:\stage\DkimSigner\dkim-exchange-3.5.0.2.cdx.json
 #>
 [CmdletBinding()]
 param(
