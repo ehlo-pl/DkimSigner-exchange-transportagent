@@ -194,10 +194,25 @@ function Set-DkimSignerDomain {
     )
 
     $rootPath = Get-DkimSignerRoot $Root
+    try {
+        Invoke-DkimSignerCli @('key', 'check', '--root', $rootPath, '--key', $PrivateKeyFile) | Out-Null
+    }
+    catch {
+        $message = "Cannot set DKIM domain '$Domain'. $($_.Exception.Message)"
+        $record = New-Object System.Management.Automation.ErrorRecord (
+            (New-Object System.InvalidOperationException $message),
+            'DkimSignerPrivateKeyInvalid',
+            [System.Management.Automation.ErrorCategory]::InvalidArgument,
+            $PrivateKeyFile)
+        $PSCmdlet.ThrowTerminatingError($record)
+    }
     if (-not $PSCmdlet.ShouldProcess($Domain, 'Set DKIM Signer domain')) { return }
     Invoke-DkimSignerCli @('domain', 'set', '--root', $rootPath, '--domain', $Domain, '--selector', $Selector, '--key', $PrivateKeyFile) | Out-Null
     Get-DkimSignerDomain -Root $rootPath | Where-Object { $_.Domain -eq $Domain }
 }
+
+Set-Alias -Name New-DkimSignerDomain -Value Set-DkimSignerDomain
+Set-Alias -Name Add-DkimSignerDomain -Value Set-DkimSignerDomain
 
 function Remove-DkimSignerDomain {
     [CmdletBinding(SupportsShouldProcess = $true, ConfirmImpact = 'High')]
@@ -474,4 +489,7 @@ Export-ModuleMember -Function @(
     'Test-DkimSignerDns',
     'Install-DkimSigner',
     'Uninstall-DkimSigner'
+) -Alias @(
+    'New-DkimSignerDomain',
+    'Add-DkimSignerDomain'
 )

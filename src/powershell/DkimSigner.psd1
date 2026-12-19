@@ -21,5 +21,8 @@
     )
     CmdletsToExport = @()
     VariablesToExport = @()
-    AliasesToExport = @()
+    AliasesToExport = @(
+        'New-DkimSignerDomain',
+        'Add-DkimSignerDomain'
+    )
 }

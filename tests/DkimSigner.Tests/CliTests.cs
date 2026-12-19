@@ -223,6 +223,31 @@ namespace DkimSigner.Tests
 		}
 
 		[TestMethod]
+		public void KeyCheck_MissingFile_ReturnsError()
+		{
+			StringWriter error = new StringWriter();
+			int code = CliApp.Run(new[] { "key", "check", "--root", root, "--key", "missing.pem" }, new StringWriter(), error);
+
+			Assert.AreEqual(1, code);
+			StringAssert.Contains(error.ToString(), "private key file does not exist");
+		}
+
+		[TestMethod]
+		public void KeyCheck_PemPrivateKey_Succeeds()
+		{
+			string key = Path.Combine(root, "keys", "example.pem");
+			Directory.CreateDirectory(Path.GetDirectoryName(key));
+			File.Copy(Path.Combine("TestData", "private.pem"), key);
+
+			StringWriter output = new StringWriter();
+			StringWriter error = new StringWriter();
+			int code = CliApp.Run(new[] { "key", "check", "--root", root, "--key", "example.pem" }, output, error);
+
+			Assert.AreEqual(0, code, error.ToString());
+			StringAssert.Contains(output.ToString(), "example.pem");
+		}
+
+		[TestMethod]
 		public void KeyGenerate_WritesPemAndSuggestedRecord()
 		{
 			StringWriter output = new StringWriter();
