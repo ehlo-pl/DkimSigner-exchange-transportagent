@@ -185,6 +185,27 @@ Describe 'Get-DkimSignerDomain, Set-DkimSignerDomain, and Remove-DkimSignerDomai
         @(Get-DkimSignerDomain -Root $script:Root).Count | Should -Be 0
     }
 
+    It 'filters listed domains by domain or key file' {
+        New-DkimSignerKey -Root $script:Root -Path 'example.net.pem' -Bits 1024 | Out-Null
+        Set-DkimSignerDomain -Root $script:Root -Domain example.com -Selector selector1 -PrivateKeyFile example.com.pem | Out-Null
+        Set-DkimSignerDomain -Root $script:Root -Domain example.net -Selector selector2 -PrivateKeyFile example.net.pem | Out-Null
+
+        $byDomain = @(Get-DkimSignerDomain -Root $script:Root -Domain EXAMPLE.COM)
+        $byDomain.Count | Should -Be 1
+        $byDomain[0].Domain | Should -Be 'example.com'
+
+        $byKey = @(Get-DkimSignerDomain -Root $script:Root -Key example.net.pem)
+        $byKey.Count | Should -Be 1
+        $byKey[0].Domain | Should -Be 'example.net'
+
+        $byBoth = @(Get-DkimSignerDomain -Root $script:Root -Domain example.com -PrivateKeyFile example.net.pem)
+        $byBoth.Count | Should -Be 0
+
+        $byWildcard = @(Get-DkimSignerDomain -Root $script:Root -Domain 'example.*' -Key '*.pem')
+        $byWildcard.Count | Should -Be 2
+        $byWildcard.Domain | Should -Be @('example.com', 'example.net')
+    }
+
     It 'adds a domain through New-DkimSignerDomain and Add-DkimSignerDomain' {
         $created = New-DkimSignerDomain -Root $script:Root -Domain example.com -Selector selector1 -PrivateKeyFile example.com.pem
         $created.Domain | Should -Be 'example.com'

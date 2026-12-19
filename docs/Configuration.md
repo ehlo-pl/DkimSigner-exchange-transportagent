@@ -33,10 +33,12 @@ Every module command accepts `-WhatIf`. Commands that change settings, keys, fil
 
 `Set-DkimSignerDomain`, `New-DkimSignerDomain`, and `Add-DkimSignerDomain` are the same command. Before the domain is written, the command checks that the private key file exists and contains a key. A missing file or a file that is not a private key stops the command with an error that names the domain and the key path, and leaves `settings.xml` unchanged.
 
-After `example.com` and `example.org` are configured, list them with `Get-DkimSignerDomain`. The listing below is sample output:
+After `example.com` and `example.org` are configured, list them with `Get-DkimSignerDomain`. `-Domain` keeps the named domains. `-PrivateKeyFile`, or its alias `-Key`, keeps domains that use that key file. Both filters accept more than one value, ignore case, and accept `*` and `?`. When both filters are given, a domain must match both. The listing below is sample output:
 
 ```powershell
 Get-DkimSignerDomain
+Get-DkimSignerDomain -Domain example.com
+Get-DkimSignerDomain -Key example.org.pem
 ```
 
 ```
