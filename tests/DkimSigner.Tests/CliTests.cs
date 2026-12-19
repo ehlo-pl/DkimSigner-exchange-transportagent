@@ -165,6 +165,64 @@ namespace DkimSigner.Tests
 		}
 
 		[TestMethod]
+		public void PackageCleanup_WithoutZip_RemovesObsoleteLibrary()
+		{
+			string program = Path.Combine(root, "program");
+			string package = Path.Combine(root, "package");
+			Directory.CreateDirectory(program);
+			Directory.CreateDirectory(package);
+			File.WriteAllText(Path.Combine(program, "MimeKit.Core.dll"), "current");
+			File.WriteAllText(Path.Combine(program, "OldLibrary.dll"), "obsolete");
+			File.WriteAllText(Path.Combine(program, "settings.xml"), "keep");
+			File.WriteAllText(Path.Combine(package, "MimeKit.Core.dll"), "current");
+
+			StringWriter error = new StringWriter();
+			int code = CliApp.Run(new[]
+			{
+				"package", "cleanup", "--program", program, "--package", package
+			}, new StringWriter(), error);
+
+			Assert.AreEqual(0, code, error.ToString());
+			Assert.IsTrue(File.Exists(Path.Combine(program, "MimeKit.Core.dll")));
+			Assert.IsFalse(File.Exists(Path.Combine(program, "OldLibrary.dll")));
+			Assert.IsTrue(File.Exists(Path.Combine(program, "settings.xml")));
+		}
+
+		[TestMethod]
+		public void PackageDiscard_WithoutZip_RemovesExtractedFolder()
+		{
+			string extracted = Path.Combine(Path.GetTempPath(), "dkim-cli-extract-" + Guid.NewGuid().ToString("N"));
+			Directory.CreateDirectory(extracted);
+			File.WriteAllText(Path.Combine(extracted, "DkimSigner.psd1"), "module");
+
+			try
+			{
+				StringWriter error = new StringWriter();
+				int code = CliApp.Run(new[] { "package", "discard", "--path", extracted }, new StringWriter(), error);
+
+				Assert.AreEqual(0, code, error.ToString());
+				Assert.IsFalse(Directory.Exists(extracted));
+			}
+			finally
+			{
+				if (Directory.Exists(extracted))
+				{
+					Directory.Delete(extracted, true);
+				}
+			}
+		}
+
+		[TestMethod]
+		public void PackageVerify_WithoutZip_ReturnsUsageError()
+		{
+			StringWriter error = new StringWriter();
+			int code = CliApp.Run(new[] { "package", "verify" }, new StringWriter(), error);
+
+			Assert.AreEqual(2, code);
+			StringAssert.Contains(error.ToString(), "Missing --zip.");
+		}
+
+		[TestMethod]
 		public void KeyGenerate_WritesPemAndSuggestedRecord()
 		{
 			StringWriter output = new StringWriter();

@@ -134,6 +134,8 @@ When changing one of these files, verify both the Exchange agent and CLI library
  - `src/Exchange.DkimSigner/Properties/AssemblyInfo.cs`
  - `src/Configuration.DkimSigner.Cli/Properties/AssemblyInfo.cs`
 - Those assemblies must use the same version. `build/package.ps1` fails the build if the configuration library and the agent differ.
+- `DkimSigner.psd1` `ModuleVersion` uses that same version.
+- If the current branch is `b<major>.<minor>.<build>.<revision>` and that version is newer than the source versions, `build/build.ps1` writes the branch version without the `b` prefix into both assemblies and the module.
 - Releases are tag-driven through `.github/workflows/release.yml`. Update both assembly versions before tagging.
 - Create and push a matching tag such as `v3.5.3`; do not rename generated package files.
 - Release workflow output is a draft prerelease. Publishing and removing the prerelease flag are manual follow-up steps.

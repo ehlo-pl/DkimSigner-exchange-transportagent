@@ -247,9 +247,9 @@ namespace Configuration.DkimSigner.Cli
 
 		private static int RunPackage(CliArguments parsed, TextWriter output)
 		{
-			string zip = parsed.Require("zip");
 			if (parsed.Action == "verify")
 			{
+				string zip = parsed.Require("zip");
 				if (parsed.Has("digest"))
 				{
 					ReleasePackage.Verify(zip, parsed.Get("digest"));
@@ -265,6 +265,7 @@ namespace Configuration.DkimSigner.Cli
 
 			if (parsed.Action == "extract")
 			{
+				string zip = parsed.Require("zip");
 				ReleasePackage.VerifyLocal(zip);
 				output.WriteLine(ReleasePackage.Extract(zip));
 				return 0;

@@ -18,6 +18,8 @@ BeforeAll {
     Copy-Item (Join-Path $cliBin '*.dll') $script:ModuleRoot
 
     Import-Module (Join-Path $script:ModuleRoot 'DkimSigner.psd1') -Force
+    # High-impact commands must not stop the test run to ask for confirmation.
+    & (Get-Module DkimSigner) { $script:ConfirmPreference = 'None' }
 
     function script:Grant-DkimSignerTestKeyAccess {
         param([string]$KeysPath)
@@ -261,8 +263,56 @@ Describe 'Install-DkimSigner and Uninstall-DkimSigner' {
         }
 
         $installRoot = Join-Path $script:Root 'install-fail'
-        { Install-DkimSigner -Root $installRoot } | Should -Throw
+        { Install-DkimSigner -Root $installRoot -Confirm:$false } | Should -Throw
         Test-Path -LiteralPath $installRoot | Should -BeFalse
+    }
+
+    It 'disables and uninstalls the collected Exchange DkimSigner agent' {
+        if (-not (Get-Command Get-TransportAgent -ErrorAction SilentlyContinue)) {
+            function global:Get-TransportAgent { }
+        }
+        if (-not (Get-Command Disable-TransportAgent -ErrorAction SilentlyContinue)) {
+            function global:Disable-TransportAgent { param($Identity, [switch]$Confirm) }
+        }
+        if (-not (Get-Command Uninstall-TransportAgent -ErrorAction SilentlyContinue)) {
+            function global:Uninstall-TransportAgent { param($Identity, [switch]$Confirm) }
+        }
+        if (-not (Get-Command Restart-Service -ErrorAction SilentlyContinue)) {
+            function global:Restart-Service { param($Name, $ErrorAction) }
+        }
+
+        $script:TransportAgentCalls = New-Object System.Collections.Generic.List[string]
+        Mock -ModuleName DkimSigner Get-TransportAgent {
+            $otherIdentity = New-Object PSObject
+            $otherIdentity | Add-Member -MemberType ScriptMethod -Name ToString -Value { 'Content Filter Agent' } -Force
+            $dkimIdentity = New-Object PSObject
+            $dkimIdentity | Add-Member -MemberType ScriptMethod -Name ToString -Value { 'Exchange DkimSigner' } -Force
+            @(
+                [pscustomobject]@{
+                    Name = 'Content Filter Agent'
+                    Identity = $otherIdentity
+                    Enabled = $true
+                },
+                [pscustomobject]@{
+                    Name = 'Exchange DkimSigner'
+                    Identity = $dkimIdentity
+                    Enabled = $true
+                }
+            )
+        }
+        Mock -ModuleName DkimSigner Disable-TransportAgent {
+            $script:TransportAgentCalls.Add("disable:$Identity")
+        }
+        Mock -ModuleName DkimSigner Uninstall-TransportAgent {
+            $script:TransportAgentCalls.Add("uninstall:$Identity")
+        }
+        Mock -ModuleName DkimSigner Restart-Service { }
+
+        Uninstall-DkimSigner -Root $script:Root -Confirm:$false
+
+        @($script:TransportAgentCalls) | Should -Be @('disable:Exchange DkimSigner', 'uninstall:Exchange DkimSigner')
+        Should -Invoke -ModuleName DkimSigner Disable-TransportAgent -Times 1 -Exactly
+        Should -Invoke -ModuleName DkimSigner Uninstall-TransportAgent -Times 1 -Exactly
     }
 }
 }
