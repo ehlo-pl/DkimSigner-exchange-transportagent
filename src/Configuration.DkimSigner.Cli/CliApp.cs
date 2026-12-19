@@ -221,7 +221,28 @@ namespace Configuration.DkimSigner.Cli
 				return 0;
 			}
 
-			throw new CliUsageException("Use key generate or key dns.");
+			if (parsed.Action == "check")
+			{
+				string path = ResolveKeyPath(root, parsed.Require("key"));
+				if (!File.Exists(path))
+				{
+					throw new FileNotFoundException("The private key file does not exist: " + path);
+				}
+
+				try
+				{
+					KeyHelper.ParsePrivateKey(path);
+				}
+				catch (Exception ex)
+				{
+					throw new InvalidOperationException("The private key file does not contain a private key: " + path + ". " + ex.Message);
+				}
+
+				output.WriteLine(path);
+				return 0;
+			}
+
+			throw new CliUsageException("Use key generate, key dns, or key check.");
 		}
 
 		private static int RunDns(CliArguments parsed, string root, TextWriter output)
@@ -435,7 +456,7 @@ namespace Configuration.DkimSigner.Cli
 			output.WriteLine("  config show|set [--root path] [--log-level 0-4] [--algorithm RsaSha256] [--header-canonicalization Relaxed] [--body-canonicalization Relaxed] [--require-internal-sender false] [--headers From,Subject]");
 			output.WriteLine("  config export [--root path] [--out file] | config import --zip file [--root path] [--log-level 0-4]");
 			output.WriteLine("  domain list|set|remove [--root path] --domain name [--selector selector] [--key file]");
-			output.WriteLine("  key generate --out file [--bits 2048] | key dns --key file");
+			output.WriteLine("  key generate --out file [--bits 2048] | key dns --key file | key check --key file");
 			output.WriteLine("  dns check --domain name --selector selector [--key file] [--record text] [--server address]");
 			output.WriteLine("  package verify|extract --zip file [--digest sha256:...]");
 			output.WriteLine("  package cleanup --program path --package path");

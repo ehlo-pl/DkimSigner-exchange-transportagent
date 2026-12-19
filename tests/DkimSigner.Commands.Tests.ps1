@@ -74,7 +74,7 @@ Describe 'DkimSigner PowerShell commands' {
 
 Describe 'DkimSigner module' {
     It 'exports the documented commands' {
-        $exported = @(Get-Command -Module DkimSigner | Select-Object -ExpandProperty Name | Sort-Object)
+        $exported = @(Get-Command -Module DkimSigner -CommandType Function | Select-Object -ExpandProperty Name | Sort-Object)
         $exported | Should -Be @(
             'Export-DkimSignerConfig',
             'Get-DkimSignerConfig',
@@ -93,6 +93,14 @@ Describe 'DkimSigner module' {
     It 'accepts -WhatIf on every exported command' {
         foreach ($command in Get-Command -Module DkimSigner) {
             $command.Parameters.ContainsKey('WhatIf') | Should -BeTrue -Because "$($command.Name) should support -WhatIf"
+        }
+    }
+
+    It 'exports New-DkimSignerDomain and Add-DkimSignerDomain as aliases of Set-DkimSignerDomain' {
+        foreach ($alias in 'New-DkimSignerDomain', 'Add-DkimSignerDomain') {
+            $command = Get-Command $alias -Module DkimSigner
+            $command.CommandType | Should -Be 'Alias'
+            $command.ResolvedCommandName | Should -Be 'Set-DkimSignerDomain'
         }
     }
 }
@@ -161,6 +169,28 @@ Describe 'Get-DkimSignerDomain, Set-DkimSignerDomain, and Remove-DkimSignerDomai
     It 'rejects an invalid selector' {
         { Set-DkimSignerDomain -Root $script:Root -Domain example.com -Selector '-bad' -PrivateKeyFile example.com.pem } | Should -Throw
         @(Get-DkimSignerDomain -Root $script:Root).Count | Should -Be 0
+    }
+
+    It 'rejects a missing key file before changing the domain' {
+        { Set-DkimSignerDomain -Root $script:Root -Domain example.com -Selector selector1 -PrivateKeyFile missing.pem } |
+            Should -Throw -ExpectedMessage "*Cannot set DKIM domain 'example.com'*private key file does not exist*missing.pem*"
+        @(Get-DkimSignerDomain -Root $script:Root).Count | Should -Be 0
+    }
+
+    It 'rejects a key file that does not contain a private key' {
+        $badKey = Join-Path $script:Root 'keys\not-a-key.pem'
+        Set-Content -LiteralPath $badKey -Value 'not a private key' -Encoding ASCII
+        { Set-DkimSignerDomain -Root $script:Root -Domain example.com -Selector selector1 -PrivateKeyFile not-a-key.pem } |
+            Should -Throw -ExpectedMessage "*Cannot set DKIM domain 'example.com'*does not contain a private key*not-a-key.pem*"
+        @(Get-DkimSignerDomain -Root $script:Root).Count | Should -Be 0
+    }
+
+    It 'adds a domain through New-DkimSignerDomain and Add-DkimSignerDomain' {
+        $created = New-DkimSignerDomain -Root $script:Root -Domain example.com -Selector selector1 -PrivateKeyFile example.com.pem
+        $created.Domain | Should -Be 'example.com'
+        Remove-DkimSignerDomain -Root $script:Root -Domain example.com -Confirm:$false
+        $added = Add-DkimSignerDomain -Root $script:Root -Domain example.net -Selector selector1 -PrivateKeyFile example.com.pem
+        $added.Domain | Should -Be 'example.net'
     }
 
     It 'leaves domains unchanged when set or remove uses -WhatIf' {

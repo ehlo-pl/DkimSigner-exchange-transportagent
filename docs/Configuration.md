@@ -19,6 +19,8 @@ Get-DkimSignerConfig
 Set-DkimSignerConfig -LogLevel 3 -RequireInternalSender $false
 New-DkimSignerKey -Path example.com.pem -Bits 2048
 Set-DkimSignerDomain -Domain example.com -Selector selector1 -PrivateKeyFile example.com.pem
+New-DkimSignerDomain -Domain example.com -Selector selector1 -PrivateKeyFile example.com.pem
+Add-DkimSignerDomain -Domain example.com -Selector selector1 -PrivateKeyFile example.com.pem
 Test-DkimSignerDns -Domain example.com -Selector selector1
 Export-DkimSignerConfig
 ```
@@ -28,6 +30,8 @@ Export-DkimSignerConfig
 Every module command accepts `-WhatIf`. Commands that change settings, keys, files, or the transport agent then show the action and leave the server unchanged. `Get-DkimSignerConfig`, `Get-DkimSignerDomain`, and `Test-DkimSignerDns` still read and report.
 
 ## Domains
+
+`Set-DkimSignerDomain`, `New-DkimSignerDomain`, and `Add-DkimSignerDomain` are the same command. Before the domain is written, the command checks that the private key file exists and contains a key. A missing file or a file that is not a private key stops the command with an error that names the domain and the key path, and leaves `settings.xml` unchanged.
 
 After `example.com` and `example.org` are configured, list them with `Get-DkimSignerDomain`. The listing below is sample output:
 
