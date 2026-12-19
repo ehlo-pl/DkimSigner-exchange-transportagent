@@ -98,6 +98,7 @@ function Get-DkimSignerConfig {
     param([string]$Root)
 
     $rootPath = Get-DkimSignerRoot $Root
+    if (-not $PSCmdlet.ShouldProcess($rootPath, 'Get DKIM Signer configuration') -and -not $WhatIfPreference) { return }
     ConvertFrom-DkimSignerLines (Invoke-DkimSignerCli @('config', 'show', '--root', $rootPath))
 }
 
@@ -168,6 +169,7 @@ function Get-DkimSignerDomain {
     param([string]$Root)
 
     $rootPath = Get-DkimSignerRoot $Root
+    if (-not $PSCmdlet.ShouldProcess($rootPath, 'Get DKIM Signer domains') -and -not $WhatIfPreference) { return }
     foreach ($line in (Invoke-DkimSignerCli @('domain', 'list', '--root', $rootPath))) {
         if ([string]::IsNullOrWhiteSpace($line)) { continue }
         $parts = $line -split "`t", 3
@@ -243,6 +245,7 @@ function Test-DkimSignerDns {
     )
 
     $rootPath = Get-DkimSignerRoot $Root
+    if (-not $PSCmdlet.ShouldProcess($Domain, 'Test DKIM Signer DNS') -and -not $WhatIfPreference) { return }
     $arguments = @('dns', 'check', '--root', $rootPath, '--domain', $Domain, '--selector', $Selector)
     if ($PrivateKeyFile) { $arguments += @('--key', $PrivateKeyFile) }
 
@@ -432,11 +435,15 @@ function Uninstall-DkimSigner {
 
     $agentName = [Configuration.DkimSigner.Constants]::DkimSignerAgentName
     $agent = Get-DkimSignerRegisteredAgent
+    write-warning "Uninstalling Exchange DKIM Signer $agent"
     if ($agent) {
         $identity = Get-DkimSignerRegisteredAgentIdentity $agent
         Disable-TransportAgent -Identity $identity -Confirm:$false
         Uninstall-TransportAgent -Identity $identity -Confirm:$false
+    } else {
+        write-warning "Exchange DKIM Signer agent not found"
     }
+    write-warning "Restarting MSExchangeTransport service"
 
     Restart-Service -Name MSExchangeTransport -ErrorAction Stop
 

@@ -3,7 +3,7 @@
     Turn the Markdown documentation into one HTML file for the release zip.
 
 .DESCRIPTION
-    Writes -OutputFile. The file name is the package name, for example dkim-exchange-3.5.0.2.html.
+    Writes -OutputFile. The file name is the package name, for example dkim-exchange-3.5.0.3.html.
     Operator pages under docs and SECURITY.md are included.
     Left out: wiki chrome files that start with an underscore, code-review, Changelog, and any file whose name contains Test.
 #>

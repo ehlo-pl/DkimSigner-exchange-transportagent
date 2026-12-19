@@ -18,6 +18,8 @@ BeforeAll {
     Copy-Item (Join-Path $cliBin '*.dll') $script:ModuleRoot
 
     Import-Module (Join-Path $script:ModuleRoot 'DkimSigner.psd1') -Force
+    # High-impact commands must not stop the test run to ask for confirmation.
+    & (Get-Module DkimSigner) { $script:ConfirmPreference = 'None' }
 
     function script:Grant-DkimSignerTestKeyAccess {
         param([string]$KeysPath)
@@ -261,7 +263,7 @@ Describe 'Install-DkimSigner and Uninstall-DkimSigner' {
         }
 
         $installRoot = Join-Path $script:Root 'install-fail'
-        { Install-DkimSigner -Root $installRoot } | Should -Throw
+        { Install-DkimSigner -Root $installRoot -Confirm:$false } | Should -Throw
         Test-Path -LiteralPath $installRoot | Should -BeFalse
     }
 
