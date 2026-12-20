@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DKIM Signing Transport Agent for Microsoft Exchange Server SE</title>
+  <meta name="description" content="DKIM signing transport agent for Microsoft Exchange Server SE. Continuation of Pro/dkim-exchange. Releases 3.5.0 and later.">
+  <link rel="canonical" href="https://dkimsigner-exchange-transportagent.ehlo.pl/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ehlo.pl">
+  <meta property="og:title" content="DKIM Signing Transport Agent for Microsoft Exchange Server SE">
+  <meta property="og:description" content="Signs outgoing Exchange Server SE mail with DKIM. Continuation of Pro/dkim-exchange. Releases 3.5.0 and later.">
+  <meta property="og:url" content="https://dkimsigner-exchange-transportagent.ehlo.pl/">
+  <meta property="og:image" content="https://dkimsigner-exchange-transportagent.ehlo.pl/assets/dkimsigner-exchange-transportagent-social-card.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="DKIM Signing Transport Agent for Microsoft Exchange Server SE">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DKIM Signing Transport Agent for Microsoft Exchange Server SE">
+  <meta name="twitter:description" content="Signs outgoing Exchange Server SE mail with DKIM. Continuation of Pro/dkim-exchange. Releases 3.5.0 and later.">
+  <meta name="twitter:image" content="https://dkimsigner-exchange-transportagent.ehlo.pl/assets/dkimsigner-exchange-transportagent-social-card.png">
+
+  <link rel="icon" href="./assets/dkim-ehlo-pl-favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="./assets/favicon.ico">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./assets/dkim-ehlo-pl-avatar.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./components.css">
+  <link rel="stylesheet" href="./site.css">
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}})()</script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+
+  <nav class="nav" aria-label="Primary">
+    <div class="container">
+      <a class="nav-brand" href="#overview">
+        <img src="./assets/dkim-ehlo-pl-avatar.svg" alt="" width="36" height="36">
+        <span>DKIM Exchange <small>/ SE</small></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#releases">Releases</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent">GitHub</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="overview">
+    <div class="container">
+      <div>
+        <div class="badges" style="margin-bottom:16px">
+          <span class="badge badge-accent">Exchange Server SE</span>
+          <span class="badge badge-info">DKIM</span>
+          <span class="badge badge-outline">3.5.x</span>
+          <span class="badge badge-warn">Work in progress</span>
+        </div>
+        <h1>DKIM Signing Transport Agent for Microsoft Exchange Server SE</h1>
+        <div class="callout callout-danger">
+          <div>
+            <strong>This is not yet sufficiently tested and documented. Test it, but do not use it in production yet.</strong>
+            <p>Version 3.5.x is still being checked. Try it on a lab server before any production use.</p>
+          </div>
+        </div>
+        <p class="hero-lead">Signs outgoing Exchange Server SE mail with DKIM using MimeKit and BouncyCastle. Continuation of <a href="https://github.com/Pro/dkim-exchange">Pro/dkim-exchange</a>. Clean software: no advertising, no telemetry.</p>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/releases">GitHub Releases</a>
+          <a class="btn btn-outline" href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent">Repository</a>
+          <a class="btn btn-ghost" href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/main/docs/Home.md">Docs</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="./assets/dkim-ehlo-pl-logo.svg" alt="dkimsigner-exchange-transportagent.ehlo.pl" width="300" height="300">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Overview</div>
+          <h2>What it does</h2>
+          <p>A transport agent that applies a DKIM signature to mail leaving Exchange Server SE. Version 3.5.0 and later are maintained in this repository.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✉</div>
+            <h3>DKIM signing</h3>
+            <p>Signs outgoing messages per DKIM. Signing uses MimeKit and BouncyCastle, with updated dependencies from 3.4.0.</p>
+            <div class="badges"><span class="badge badge-outline">MimeKit</span><span class="badge badge-outline">BouncyCastle</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon accent" aria-hidden="true">✓</div>
+            <h3>Clean software</h3>
+            <p>No advertising and no telemetry. Each release zip includes a CycloneDX SBOM next to the bundled HTML documentation.</p>
+            <div class="badges"><span class="badge badge-pass">No telemetry</span><span class="badge badge-outline">SBOM</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⌘</div>
+            <h3>PowerShell install</h3>
+            <p>Install and configure from an elevated Exchange Management Shell with the <code>DkimSigner</code> module.</p>
+            <div class="badges"><span class="badge badge-outline">Install-DkimSigner</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="releases">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Downloads</div>
+          <h2>Releases</h2>
+          <p>Versions 3.5.0 and later are published on this repository. GitHub Actions also attaches <code>DkimSigner-Exchange-&lt;version&gt;.zip</code> artifacts to workflow runs.</p>
+        </div>
+
+        <div id="releases-status" class="releases-status muted" role="status" hidden></div>
+        <div id="releases-live" class="stack" hidden></div>
+
+        <div id="releases-fallback" class="callout callout-warning">
+          <div>
+            <strong>No 3.5.0+ GitHub Release is published yet</strong>
+            <p>Download a package from the <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/releases">Releases page</a> when a tag is published, or take a <code>DkimSigner-Exchange-&lt;version&gt;.zip</code> artifact from <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/actions">GitHub Actions</a> builds in the meantime.</p>
+          </div>
+        </div>
+
+        <div id="releases-error" class="callout" hidden>
+          <div>
+            <strong>Could not load the GitHub Releases API</strong>
+            <p>The request may be rate-limited or blocked. Use the <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/releases">Releases page</a> or <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/actions">GitHub Actions</a> builds instead.</p>
+          </div>
+        </div>
+
+        <h3 class="compat-heading">Compatibility</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Exchange version</th>
+                <th>Agent</th>
+                <th>Where to get it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Exchange Server SE (RTM and later)</td>
+                <td>3.5.0+</td>
+                <td><a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/releases">ehlo-pl Releases</a> · <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/actions">Actions builds</a></td>
+              </tr>
+              <tr>
+                <td>Exchange Server 2019, 2016 (CU13+), 2013 (CU23+)</td>
+                <td>3.4.0</td>
+                <td><a href="https://github.com/Pro/dkim-exchange/releases/tag/v3.4.0">Pro/dkim-exchange v3.4.0</a></td>
+              </tr>
+              <tr>
+                <td>Older Exchange versions</td>
+                <td>3.3.4</td>
+                <td><a href="https://github.com/Pro/dkim-exchange/releases/tag/v3.3.4">Pro/dkim-exchange v3.3.4</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted table-note">Versions 3.4.0 and earlier, and the original Wiki, remain on <a href="https://github.com/Pro/dkim-exchange">Pro/dkim-exchange</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Setup</div>
+          <h2>Requirements &amp; quick install</h2>
+          <p>Install from an elevated Exchange Management Shell after extracting the release zip.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <div>
+            <h3>Requirements</h3>
+            <ul class="req-list">
+              <li>Microsoft Exchange Server Subscription Edition (SE), RTM and later</li>
+              <li>.NET Framework 4.8 or later (Windows Server 2019 and later)</li>
+            </ul>
+            <div class="callout callout-warning">
+              <div>
+                <strong>Upgrade from 3.4.0</strong>
+                <p>The configuration tool in 3.4.0 and earlier checks the original repository for updates and will not offer 3.5.0+. Upgrade manually by downloading <code>DkimSigner-Exchange-&lt;version&gt;.zip</code> from the Releases page.</p>
+              </div>
+            </div>
+            <div class="callout callout-tip">
+              <div>
+                <strong>Package contents</strong>
+                <p>The zip contains one <code>DkimSigner</code> folder with the PowerShell module, <code>ExchangeDkimSigner.dll</code>, <code>DkimSigner.Cli.dll</code>, bundled HTML documentation (<code>DkimSigner-Exchange-&lt;version&gt;.html</code>), and a CycloneDX SBOM (<code>DkimSigner-Exchange-&lt;version&gt;.cdx.json</code>). A release also publishes <code>SHA256SUMS.txt</code>.</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3>Install</h3>
+            <div class="code">
+              <div class="code-header"><span class="dots"><i></i><i></i><i></i></span>Exchange Management Shell (elevated)</div>
+              <pre><span class="c"># From the extracted release folder</span>
+<span class="k">Import-Module</span> .\DkimSigner\DkimSigner.psd1
+<span class="k">Install-DkimSigner</span></pre>
+            </div>
+            <p class="muted install-note">Documentation for 3.5.x: <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/main/docs/Home.md">docs/Home.md</a>, <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/main/docs/Installation.md">Installation</a>, and <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/main/docs/Domain-Lifecycle.md">Domain lifecycle</a>. After install, configure domains and keys with the same module.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <img src="./assets/dkim-ehlo-pl-avatar.svg" alt="" width="28" height="28">
+        <span>DKIM Signing Transport Agent · Exchange Server SE</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/ehlo-pl">ehlo-pl</a>
+        <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent">DkimSigner-exchange-transportagent</a>
+        <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/main/.github/CODE_OF_CONDUCT.md">Code of Conduct</a>
+        <a href="https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/main/.github/SECURITY.md">Security</a>
+        <a href="https://github.com/Pro/dkim-exchange">Pro/dkim-exchange</a>
+        <a href="https://ehlo.pl">ehlo.pl</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./releases.js" defer></script>
+  <script src="./theme.js" defer></script>
+</body>
+</html>

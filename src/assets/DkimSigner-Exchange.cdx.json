@@ -1,22 +1,22 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:0249bfd0-1f34-44ee-8bc5-ef44fbb85a87",
+  "serialNumber": "urn:uuid:82c26dc4-081e-49e4-a071-73fddc62ddc3",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-20T09:50:25Z",
+    "timestamp": "2026-12-20T12:06:10Z",
     "tools": [
       {
-        "name": "build/sbom.ps1",
-        "vendor": "dkim-exchange",
-        "version": "3.5.0.7"
+        "name": "src/build/sbom.ps1",
+        "version": "3.5.0.9",
+        "vendor": "dkim-exchange"
       }
     ],
     "component": {
       "type": "application",
-      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7",
+      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9",
       "name": "dkim-exchange",
-      "version": "3.5.0.7",
+      "version": "3.5.0.9",
       "description": "Exchange DKIM Signer PowerShell module, transport agent, and configuration library.",
       "licenses": [
         {
@@ -25,19 +25,19 @@
           }
         }
       ],
-      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7",
+      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9",
       "externalReferences": [
         {
-          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent",
-          "type": "vcs"
+          "type": "vcs",
+          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent"
         },
         {
-          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent",
-          "type": "website"
+          "type": "website",
+          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent"
         },
         {
-          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/master/LICENSE",
-          "type": "license"
+          "type": "license",
+          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/master/LICENSE"
         }
       ]
     }
@@ -72,16 +72,16 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.Cli.dll",
+      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=DkimSigner.Cli.dll",
       "name": "DkimSigner.Cli",
-      "version": "3.5.0.7",
+      "version": "3.5.0.9",
       "hashes": [
         {
-          "content": "71ba39d131708785526d7ced242f353c89504079f43bc807f2fb304489598a46",
+          "content": "4b22f9dff7a5c650a68575e78f2cc3556804093c31c680ce69cfbcb957e85516",
           "alg": "SHA-256"
         }
       ],
-      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.Cli.dll",
+      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=DkimSigner.Cli.dll",
       "publisher": "dkim-exchange",
       "licenses": [
         {
@@ -99,16 +99,16 @@
     },
     {
       "type": "file",
-      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psd1",
+      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=DkimSigner.psd1",
       "name": "DkimSigner.psd1",
-      "version": "3.5.0.7",
+      "version": "3.5.0.9",
       "hashes": [
         {
-          "content": "920a54ddf68f330f3e0d192415463572047a827881dcd795d223542ed5696f6a",
+          "content": "f50337c5e2f4f7aff04aa9a8f7159ac2b2ca18fc8529ea0d3a647cc4574c4a07",
           "alg": "SHA-256"
         }
       ],
-      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psd1",
+      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=DkimSigner.psd1",
       "publisher": "dkim-exchange",
       "licenses": [
         {
@@ -126,16 +126,16 @@
     },
     {
       "type": "file",
-      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psm1",
+      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=DkimSigner.psm1",
       "name": "DkimSigner.psm1",
-      "version": "3.5.0.7",
+      "version": "3.5.0.9",
       "hashes": [
         {
           "content": "5c2e73e50914dc4cdecb7cdda5386b8f167a7e1793314c1e410940022c9ff3e7",
           "alg": "SHA-256"
         }
       ],
-      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psm1",
+      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=DkimSigner.psm1",
       "publisher": "dkim-exchange",
       "licenses": [
         {
@@ -180,16 +180,16 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=ExchangeDkimSigner.dll",
+      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=ExchangeDkimSigner.dll",
       "name": "ExchangeDkimSigner",
-      "version": "3.5.0.7",
+      "version": "3.5.0.9",
       "hashes": [
         {
-          "content": "bb5808e8bc3bd4ee2dcfaf153b534d1bdcb85f39cc7714ed62c360951cc167ef",
+          "content": "ed52632d9a340f18ad79d7b6da9f097efb96c180a4ead15353d96eb4334cd7e9",
           "alg": "SHA-256"
         }
       ],
-      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=ExchangeDkimSigner.dll",
+      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=ExchangeDkimSigner.dll",
       "publisher": "dkim-exchange",
       "licenses": [
         {
@@ -369,37 +369,37 @@
     },
     {
       "description": "Required runtime. Not shipped in the package.",
-      "name": ".NET Framework",
       "type": "platform",
-      "version": "4.8",
+      "purl": "pkg:generic/dotnet-framework@4.8",
       "bom-ref": "pkg:generic/dotnet-framework@4.8",
-      "purl": "pkg:generic/dotnet-framework@4.8"
+      "name": ".NET Framework",
+      "version": "4.8"
     },
     {
+      "name": "Exchange Server Subscription Edition",
       "bom-ref": "pkg:generic/exchange-server-se",
       "type": "platform",
-      "name": "Exchange Server Subscription Edition",
       "description": "Required host. Not shipped in the package."
     },
     {
       "description": "Required to run the DkimSigner module. Not shipped in the package.",
-      "name": "Windows PowerShell",
       "type": "platform",
-      "version": "5.1",
+      "purl": "pkg:generic/windows-powershell@5.1",
       "bom-ref": "pkg:generic/windows-powershell@5.1",
-      "purl": "pkg:generic/windows-powershell@5.1"
+      "name": "Windows PowerShell",
+      "version": "5.1"
     }
   ],
   "dependencies": [
     {
-      "ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7",
+      "ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9",
       "dependsOn": [
         "pkg:nuget/BouncyCastle.Cryptography@2.7.0#BouncyCastle.Cryptography.dll",
-        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.Cli.dll",
-        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psd1",
-        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psm1",
+        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=DkimSigner.Cli.dll",
+        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=DkimSigner.psd1",
+        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=DkimSigner.psm1",
         "pkg:nuget/DnsClient@1.8.0#DnsClient.dll",
-        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=ExchangeDkimSigner.dll",
+        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.9?file_name=ExchangeDkimSigner.dll",
         "pkg:nuget/MimeKit@5.1.1#MimeKit.Core.dll",
         "pkg:nuget/MimeKit@5.1.1#MimeKit.Cryptography.dll",
         "pkg:nuget/System.Buffers@4.6.1#System.Buffers.dll",

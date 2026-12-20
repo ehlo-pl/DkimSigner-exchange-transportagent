@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     Writes -OutputFile. The file name is the package name, for example DkimSigner-Exchange-3.5.0.3.html.
-    Operator pages under docs and SECURITY.md are included.
+    Operator pages under docs, .github\CODE_OF_CONDUCT.md, and .github\SECURITY.md are included.
     Left out: wiki chrome files that start with an underscore, code-review, Changelog, and any file whose name contains Test.
 #>
 [CmdletBinding()]
@@ -26,7 +26,8 @@ $order = @(
     'docs\Domain-Lifecycle.md',
     'docs\Troubleshooting.md',
     'docs\Contributing.md',
-    'SECURITY.md'
+    '.github\CODE_OF_CONDUCT.md',
+    '.github\SECURITY.md'
 ) | Where-Object {
     $name = [IO.Path]::GetFileName($_)
     $_ -notlike '*\code-review\*' -and

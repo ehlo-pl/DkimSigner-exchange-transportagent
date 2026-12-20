@@ -14,19 +14,19 @@
       DkimSigner-Exchange-<version>.zip      DkimSigner PowerShell module folder, with the agent, configuration libraries, and CycloneDX SBOM inside it
 
 .EXAMPLE
-    .\build\build.ps1
-    .\build\build.ps1 -Configuration Debug
+    .\src\build\build.ps1
+    .\src\build\build.ps1 -Configuration Debug
 #>
 [CmdletBinding()]
 param(
     [ValidateSet('Release', 'Debug')]
     [string]$Configuration = 'Release',
-    [string]$OutputPath = (Join-Path $PSScriptRoot '..\dist'),
+    [string]$OutputPath = (Join-Path $PSScriptRoot '..\..\dist'),
     [switch]$SkipTests
 )
 
 $ErrorActionPreference = 'Stop'
-$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 . (Join-Path $PSScriptRoot 'version.ps1')
 Update-DkimSignerVersionFromBranch -Root $root
 
@@ -41,7 +41,7 @@ if (-not $msbuild) {
 }
 if (-not $msbuild) { throw 'MSBuild was not found. Install Visual Studio 2022 or its Build Tools.' }
 
-foreach ($project in 'src\Configuration.DkimSigner.Cli', 'src\Exchange.DkimSigner', 'tests\DkimSigner.Tests') {
+foreach ($project in 'src\Configuration.DkimSigner.Cli', 'src\Exchange.DkimSigner', 'src\tests\DkimSigner.Tests') {
     $bin = Join-Path $root "$project\bin\$Configuration"
     if (Test-Path $bin) { Remove-Item $bin -Recurse -Force }
 }
@@ -51,12 +51,12 @@ Write-Host "Building $Configuration with $msbuild"
 if ($LASTEXITCODE -ne 0) { throw "Build failed (exit code $LASTEXITCODE)." }
 
 if (-not $SkipTests) {
-    & dotnet test (Join-Path $root "tests\DkimSigner.Tests\bin\$Configuration\DkimSigner.Tests.dll") `
+    & dotnet test (Join-Path $root "src\tests\DkimSigner.Tests\bin\$Configuration\DkimSigner.Tests.dll") `
         --logger 'trx;LogFileName=results.trx' --logger 'console;verbosity=normal' `
         --results-directory (Join-Path $root 'testresults')
     if ($LASTEXITCODE -ne 0) { throw "Tests failed (exit code $LASTEXITCODE)." }
 
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'tests\Invoke-DkimSignerPester.ps1') `
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'src\tests\Invoke-DkimSignerPester.ps1') `
         -Root $root -Configuration $Configuration
     if ($LASTEXITCODE -ne 0) { throw "Pester tests failed (exit code $LASTEXITCODE)." }
 }

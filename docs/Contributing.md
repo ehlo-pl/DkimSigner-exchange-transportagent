@@ -1,8 +1,10 @@
-:tada::+1: First of all, thank you for contributing! :+1::tada:
+First of all, thank you for contributing!
 
 This document contains guidelines and helpful information for contributing to the dkim-exchange project.
 
-The 18 December 2026 whole-application review is in [docs/code-review](code-review/README.md). Internal operating notes, including the domain lifecycle runbook, are in [docs/internal](internal/Domain-Lifecycle.md).
+AI tools may be used. A person still has to review the change and show that it was tested. See the [Code of Conduct](../.github/CODE_OF_CONDUCT.md).
+
+The 18 December 2026 prior version whole-application review is in [docs/code-review](code-review/README.md). Internal operating notes, including the domain lifecycle runbook, are in [docs/internal](internal/Domain-Lifecycle.md). I will ask both LLM with some harnesses and my folks for other review after some stabilize. 
 
 #### Table Of Contents
 

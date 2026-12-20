@@ -119,7 +119,7 @@ GitHub packages are accepted only with an HTTPS URL on this repository and a SHA
 ### M8. Signing tests never run DkimSigner.SignMessage or the routing agent
 
 * **Area:** Tests
-* **Where:** `tests/DkimSigner.Tests/DkimSigningTests.cs`
+* **Where:** `src/tests/DkimSigner.Tests/DkimSigningTests.cs`
 * **Status:** Partly closed.
 
 The suite verifies MimeKit signing, S/MIME body preservation, settings reload, sender trust, keys, and packages. It does not cover envelope versus From-header domain choice, `SignMessage` rewrite, TNEF skip, or a failed all-keys reload.

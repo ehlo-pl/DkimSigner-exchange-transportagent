@@ -11,13 +11,14 @@ This repository contains a Microsoft Exchange transport agent. The release is di
 - `src/Exchange.DkimSigner/lib/Exchange 15/` - Exchange reference assemblies. They are compile-time only (`Private=False`) and are not shipped in the package.
 - `src/Configuration.DkimSigner.Cli/` - .NET Framework library that reuses settings, keys, package checks, and DNS checks without WinForms.
 - `src/powershell/` - `DkimSigner` module sources. The release zip contains one `DkimSigner` folder with this module, `ExchangeDkimSigner.dll`, and `DkimSigner.Cli.dll`.
-- `tests/DkimSigner.Tests/` - MSTest suite targeting .NET Framework 4.8.
-- `tests/resources/` - test-only key files copied into the test output.
-- `build/` - PowerShell build and package scripts.
+- `src/tests/DkimSigner.Tests/` - MSTest suite targeting .NET Framework 4.8.
+- `src/tests/resources/` - test-only key files copied into the test output.
+- `src/build/` - PowerShell build and package scripts.
+- `src/assets/` - unversioned CycloneDX SBOM kept for git history.
 - `docs/` - project documentation, including `docs/code-review/` for the 18 December 2026 review and its follow-up status.
 - `.github/workflows/` - CI and tag-driven release.
-- `SECURITY.md` - supported versions and private vulnerability reporting.
-- `AI.md` - AI use is allowed; a human must still control and test the change.
+- `.github/SECURITY.md` - supported versions and private vulnerability reporting.
+- `.github/CODE_OF_CONDUCT.md` - community standards, contribution rules, and AI use. A human must still control and test the change.
 - `DkimSigner.sln` - Visual Studio solution.
 
 The CLI library links selected source files from `src/Exchange.DkimSigner/` rather than duplicating implementations. Do not create a second copy when changing shared configuration, domain, or key code.
@@ -31,37 +32,37 @@ The Git remote is `ehlo-pl/DkimSigner-exchange-transportagent`. Release packages
 - After a code, test, or project-file change, build and test Debug:
 
  ```powershell
- .\build\build.ps1 -Configuration Debug
+ .\src\build\build.ps1 -Configuration Debug
  ```
 
 - Full build, test, and Release packaging:
 
  ```powershell
- .\build\build.ps1
+ .\src\build\build.ps1
  ```
 
 - Build and test Release without treating packaging as optional:
 
  ```powershell
- .\build\build.ps1 -Configuration Release
+ .\src\build\build.ps1 -Configuration Release
  ```
 
 - Build without tests:
 
  ```powershell
- .\build\build.ps1 -Configuration Release -SkipTests
+ .\src\build\build.ps1 -Configuration Release -SkipTests
  ```
 
 - Run tests only after the matching configuration is built:
 
  ```powershell
- dotnet test .\tests\DkimSigner.Tests\bin\Debug\DkimSigner.Tests.dll `
+ dotnet test .\src\tests\DkimSigner.Tests\bin\Debug\DkimSigner.Tests.dll `
  --logger 'trx;LogFileName=results.trx' `
  --logger 'console;verbosity=normal' `
  --results-directory .\testresults
  ```
 
-Use `bin\Release` in that command after a Release build. Both `Debug` and `Release` are exercised by CI. `build\build.ps1` also runs the Pester tests in `tests\DkimSigner.Commands.Tests.ps1`. Release builds create `dist/DkimSigner-Exchange-<version>.zip` and `dist/SHA256SUMS.txt`. Docs-only changes do not need a rebuild. Run the full Release script when packaging, installer layout, or release files change.
+Use `bin\Release` in that command after a Release build. Both `Debug` and `Release` are exercised by CI. `src\build\build.ps1` also runs the Pester tests in `src\tests\DkimSigner.Commands.Tests.ps1`. Release builds create `dist/DkimSigner-Exchange-<version>.zip` and `dist/SHA256SUMS.txt`. Docs-only changes do not need a rebuild. Run the full Release script when packaging, installer layout, or release files change.
 
 ## Product invariants
 
@@ -81,10 +82,10 @@ Keep these unless the requested behavior explicitly changes them:
 - This repo has no `.editorconfig` or formatter. Match the surrounding file. Do not run a generic C# formatter or reformat unrelated code.
 - Keep changes focused.
 - Update the matching `.csproj` `Compile` entry when adding a source file. These are old-style project files.
-- Keep private key material, test keys, and release credentials out of source changes and logs. The repository test key in `tests/resources/private.pem` is test-only.
-- Do not rename or move package files expected by `build/package.ps1` or the configuration installer.
+- Keep private key material, test keys, and release credentials out of source changes and logs. The repository test key in `src/tests/resources/private.pem` is test-only.
+- Do not rename or move package files expected by `src/build/package.ps1` or the configuration installer.
 - Do not bump MimeKit, BouncyCastle, or other package versions unless the task asks for it.
-- After a behavior, install, or support change, update the matching `docs/` page and the unreleased notes in `docs/Changelog.md`.
+- After a behavior, install, or support change, update the matching `docs/` page and the unreleased notes in `docs/Changelog.md`. Justify a change to application behavior with a new record in `docs/adr/`, listed in `docs/adr/README.md`.
 - Do not edit generated output under `bin/`, `obj/`, `dist/`, or `testresults/`.
 - Do not commit, tag, or push unless asked.
 
@@ -114,18 +115,18 @@ When changing one of these files, verify both the Exchange agent and CLI library
 
 ### Installer and package contract
 
-- The release package is `DkimSigner-Exchange-<version>.zip`. It contains one folder, `DkimSigner`, which is the PowerShell module. That folder holds `DkimSigner.psd1`, `DkimSigner.psm1`, `ExchangeDkimSigner.dll`, `DkimSigner.Cli.dll`, and their dependencies. The Windows Forms tool is not copied into that folder. The documentation is one HTML file, `DkimSigner-Exchange-<version>.html`, in that folder. The same folder also contains the CycloneDX SBOM `DkimSigner-Exchange-<version>.cdx.json`, generated by `build/sbom.ps1` during packaging. Packaging also writes `assets/DkimSigner-Exchange.cdx.json`, the same SBOM without a version in the file name, so its history can be tracked in git. Older `dkim-exchange-<version>.zip` packages, flat 3.5.x packages, and packages with `Src\*\bin\Release` are still accepted.
+- The release package is `DkimSigner-Exchange-<version>.zip`. It contains one folder, `DkimSigner`, which is the PowerShell module. That folder holds `DkimSigner.psd1`, `DkimSigner.psm1`, `ExchangeDkimSigner.dll`, `DkimSigner.Cli.dll`, and their dependencies. The Windows Forms tool is not copied into that folder. The documentation is one HTML file, `DkimSigner-Exchange-<version>.html`, in that folder. The same folder also contains the CycloneDX SBOM `DkimSigner-Exchange-<version>.cdx.json`, generated by `src/build/sbom.ps1` during packaging. Packaging also writes `src/assets/DkimSigner-Exchange.cdx.json`, the same SBOM without a version in the file name, so its history can be tracked in git. Older `dkim-exchange-<version>.zip` packages, flat 3.5.x packages, and packages with `Src\*\bin\Release` are still accepted.
 - `SHA256SUMS.txt` lists `{hash}  {filename}` with two spaces.
 - `Install-DkimSigner` copies the module to `C:\Program Files\Exchange DkimSigner` and registers `ExchangeDkimSigner.dll` from that folder.
 
 ## Tests
 
-- MSTest tests live in `tests/DkimSigner.Tests/` and use `[TestClass]`, `[TestMethod]`, and `[DataTestMethod]`/`[DataRow]` where appropriate.
-- Pester tests for the exported PowerShell commands live in `tests/DkimSigner.Commands.Tests.ps1` and need Pester 5 or later. `tests/Invoke-DkimSignerPester.ps1` runs them in Windows PowerShell.
+- MSTest tests live in `src/tests/DkimSigner.Tests/` and use `[TestClass]`, `[TestMethod]`, and `[DataTestMethod]`/`[DataRow]` where appropriate.
+- Pester tests for the exported PowerShell commands live in `src/tests/DkimSigner.Commands.Tests.ps1` and need Pester 5 or later. `src/tests/Invoke-DkimSignerPester.ps1` runs them in Windows PowerShell.
 - Use `Assert.ThrowsExactly` for expected exact exception types.
 - Tests that mutate shared static state or files should use `[DoNotParallelize]` and clean up in `TestInitialize`/`TestCleanup`.
 - Add focused tests for behavior changes, especially settings reload safety, key parsing, DKIM verification/tampering, sender trust, selector names, package layout, and PowerShell commands.
-- Test key files are copied from `tests/resources/`.
+- Test key files are copied from `src/tests/resources/`.
 - Package tests may inspect built assemblies and `dist` files, so run the full build script when changing packaging.
 
 ## Versioning and release process
@@ -133,9 +134,9 @@ When changing one of these files, verify both the Exchange agent and CLI library
 - Keep the `AssemblyVersion` in all of:
  - `src/Exchange.DkimSigner/Properties/AssemblyInfo.cs`
  - `src/Configuration.DkimSigner.Cli/Properties/AssemblyInfo.cs`
-- Those assemblies must use the same version. `build/package.ps1` fails the build if the configuration library and the agent differ.
+- Those assemblies must use the same version. `src/build/package.ps1` fails the build if the configuration library and the agent differ.
 - `DkimSigner.psd1` `ModuleVersion` uses that same version.
-- If the current branch is `b<major>.<minor>.<build>.<revision>` and that version is newer than the source versions, `build/build.ps1` writes the branch version without the `b` prefix into both assemblies and the module.
+- If the current branch is `b<major>.<minor>.<build>.<revision>` and that version is newer than the source versions, `src/build/build.ps1` writes the branch version without the `b` prefix into both assemblies and the module.
 - Releases are tag-driven through `.github/workflows/release.yml`. Update both assembly versions before tagging.
 - Create and push a matching tag such as `v3.5.3`; do not rename generated package files.
 - Release workflow output is a draft prerelease. Publishing and removing the prerelease flag are manual follow-up steps.
@@ -147,4 +148,4 @@ Follow `.github/PULL_REQUEST_TEMPLATE.md`:
 - list the changes included in the PR
 - reference an issue with `Fixes #` only when an issue exists
 
-This repository currently has GitHub issues disabled. Report vulnerabilities through the private advisory link in `SECURITY.md`.
+This repository currently has GitHub issues disabled. Report vulnerabilities through the private advisory link in `.github/SECURITY.md`.

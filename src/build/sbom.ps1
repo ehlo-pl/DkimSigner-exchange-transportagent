@@ -5,10 +5,10 @@
 .DESCRIPTION
     Reads the files that will go into the release zip and writes a CycloneDX 1.5 JSON file.
     package.ps1 calls this after the module folder is staged, then copies the same SBOM to
-    assets\DkimSigner-Exchange.cdx.json so the file name stays stable in git history.
+    src\assets\DkimSigner-Exchange.cdx.json so the file name stays stable in git history.
 
 .EXAMPLE
-    .\build\sbom.ps1 -ModulePath C:\stage\DkimSigner -Version 3.5.0.3 -OutputFile C:\stage\DkimSigner\DkimSigner-Exchange-3.5.0.3.cdx.json
+    .\src\build\sbom.ps1 -ModulePath C:\stage\DkimSigner -Version 3.5.0.3 -OutputFile C:\stage\DkimSigner\DkimSigner-Exchange-3.5.0.3.cdx.json
 #>
 [CmdletBinding()]
 param(
@@ -152,7 +152,7 @@ $bom = [ordered]@{
         tools = @(
             @{
                 vendor = 'dkim-exchange'
-                name = 'build/sbom.ps1'
+                name = 'src/build/sbom.ps1'
                 version = $Version
             }
         )

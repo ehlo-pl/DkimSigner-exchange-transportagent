@@ -24,7 +24,7 @@ jobs:
       # No package cache here: a release should not depend on files from earlier runs
       - name: Build, test and package
         shell: pwsh
-        run: ./build/build.ps1 -OutputPath dist
+        run: ./src/build/build.ps1 -OutputPath dist
 
       - name: Check that the tag matches the version
         shell: pwsh

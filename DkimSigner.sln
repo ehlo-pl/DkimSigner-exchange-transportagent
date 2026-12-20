@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Configuration.DkimSigner.Cl
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DkimSigner.Tests", "tests\DkimSigner.Tests\DkimSigner.Tests.csproj", "{1BA6FB49-0C9E-4541-BC07-A3BA1F187685}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DkimSigner.Tests", "src\tests\DkimSigner.Tests\DkimSigner.Tests.csproj", "{1BA6FB49-0C9E-4541-BC07-A3BA1F187685}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

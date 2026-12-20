@@ -36,11 +36,11 @@
   <ItemGroup>
     <!-- Copied to the output, because there is no Exchange in the GAC when the tests run -->
     <Reference Include="Microsoft.Exchange.Data.Common">
-      <HintPath>..\..\src\Exchange.DkimSigner\lib\Exchange 15\Microsoft.Exchange.Data.Common.dll</HintPath>
+      <HintPath>..\..\Exchange.DkimSigner\lib\Exchange 15\Microsoft.Exchange.Data.Common.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.Exchange.Data.Transport">
-      <HintPath>..\..\src\Exchange.DkimSigner\lib\Exchange 15\Microsoft.Exchange.Data.Transport.dll</HintPath>
+      <HintPath>..\..\Exchange.DkimSigner\lib\Exchange 15\Microsoft.Exchange.Data.Transport.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
@@ -72,11 +72,11 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Exchange.DkimSigner\Exchange.DkimSigner.csproj">
+    <ProjectReference Include="..\..\Exchange.DkimSigner\Exchange.DkimSigner.csproj">
       <Project>{B268609E-DDDF-44E3-A246-04A1E4A55AC4}</Project>
       <Name>Exchange.DkimSigner</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\src\Configuration.DkimSigner.Cli\Configuration.DkimSigner.Cli.csproj">
+    <ProjectReference Include="..\..\Configuration.DkimSigner.Cli\Configuration.DkimSigner.Cli.csproj">
       <Project>{6F2C1A90-4D8E-4B17-9C3A-2E7F0B5D8A41}</Project>
       <Name>Configuration.DkimSigner.Cli</Name>
       <!-- KeyHelper and the Configuration classes are compiled into both assemblies; keep the CLI library behind an alias -->
