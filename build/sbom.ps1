@@ -4,10 +4,11 @@
 
 .DESCRIPTION
     Reads the files that will go into the release zip and writes a CycloneDX 1.5 JSON file.
-    package.ps1 calls this after the module folder is staged.
+    package.ps1 calls this after the module folder is staged, then copies the same SBOM to
+    assets\DkimSigner-Exchange.cdx.json so the file name stays stable in git history.
 
 .EXAMPLE
-    .\build\sbom.ps1 -ModulePath C:\stage\DkimSigner -Version 3.5.0.3 -OutputFile C:\stage\DkimSigner\dkim-exchange-3.5.0.3.cdx.json
+    .\build\sbom.ps1 -ModulePath C:\stage\DkimSigner -Version 3.5.0.3 -OutputFile C:\stage\DkimSigner\DkimSigner-Exchange-3.5.0.3.cdx.json
 #>
 [CmdletBinding()]
 param(
@@ -98,14 +99,14 @@ foreach ($file in Get-ChildItem -LiteralPath $ModulePath -File | Sort-Object Nam
         if ($componentVersion -ne $Version) {
             throw "$($file.Name) is $componentVersion, expected $Version."
         }
-        $purl = 'pkg:github/ehlo-pl/dkim-exchange-transportagent@{0}?file_name={1}' -f $Version, $file.Name
+        $purl = 'pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@{0}?file_name={1}' -f $Version, $file.Name
         $components.Add((New-FileComponent -Path $file.FullName -Name ([IO.Path]::GetFileNameWithoutExtension($file.Name)) -Type 'library' -ComponentVersion $Version -Purl $purl -License 'LGPL-3.0-or-later' -Publisher 'dkim-exchange'))
         $dependsOn.Add($purl)
         continue
     }
 
     if ($file.Name -in @('DkimSigner.psd1', 'DkimSigner.psm1')) {
-        $purl = 'pkg:github/ehlo-pl/dkim-exchange-transportagent@{0}?file_name={1}' -f $Version, $file.Name
+        $purl = 'pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@{0}?file_name={1}' -f $Version, $file.Name
         $components.Add((New-FileComponent -Path $file.FullName -Name $file.Name -Type 'file' -ComponentVersion $Version -Purl $purl -License 'LGPL-3.0-or-later' -Publisher 'dkim-exchange'))
         $dependsOn.Add($purl)
     }
@@ -140,7 +141,7 @@ foreach ($item in $runtime) {
     $dependsOn.Add($item.'bom-ref')
 }
 
-$productRef = 'pkg:github/ehlo-pl/dkim-exchange-transportagent@' + $Version
+$productRef = 'pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@' + $Version
 $bom = [ordered]@{
     bomFormat = 'CycloneDX'
     specVersion = '1.5'
@@ -164,9 +165,9 @@ $bom = [ordered]@{
             licenses = @(New-License 'LGPL-3.0-or-later')
             purl = $productRef
             externalReferences = @(
-                @{ type = 'vcs'; url = 'https://github.com/ehlo-pl/dkim-exchange-transportagent' }
-                @{ type = 'website'; url = 'https://github.com/ehlo-pl/dkim-exchange-transportagent' }
-                @{ type = 'license'; url = 'https://github.com/ehlo-pl/dkim-exchange-transportagent/blob/master/LICENSE' }
+                @{ type = 'vcs'; url = 'https://github.com/ehlo-pl/DkimSigner-exchange-transportagent' }
+                @{ type = 'website'; url = 'https://github.com/ehlo-pl/DkimSigner-exchange-transportagent' }
+                @{ type = 'license'; url = 'https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/master/LICENSE' }
             )
         }
     }
@@ -180,4 +181,6 @@ $bom = [ordered]@{
 }
 
 $json = $bom | ConvertTo-Json -Depth 8
+$outputDirectory = Split-Path -Parent $OutputFile
+if ($outputDirectory) { New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null }
 [IO.File]::WriteAllText($OutputFile, $json + "`n")

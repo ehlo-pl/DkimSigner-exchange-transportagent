@@ -15,6 +15,7 @@ Version 3.5.x is maintained in this repository. Documentation for 3.4.0 and earl
 * [Uninstalling](Uninstalling.md)
 * [Updating/Upgrading](Updating-Upgrading.md)
 * [Configuration](Configuration.md)
+* [Domain lifecycle](Domain-Lifecycle.md)
 * [Transport agent internals](tranport-agent-internals.md)
 * [Troubleshooting](Troubleshooting.md)
 * [Contributing](Contributing.md)

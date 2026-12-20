@@ -33,6 +33,8 @@ Every module command accepts `-WhatIf`. Commands that change settings, keys, fil
 
 `Set-DkimSignerDomain`, `New-DkimSignerDomain`, and `Add-DkimSignerDomain` are the same command. Before the domain is written, the command checks that the private key file exists and contains a key. A missing file or a file that is not a private key stops the command with an error that names the domain and the key path, and leaves `settings.xml` unchanged.
 
+Publish and verify the DNS record before `Set-DkimSignerDomain`. The agent starts signing as soon as the domain is written. The role split, TXT and CNAME publication, rotation, and retirement are in [Domain lifecycle](Domain-Lifecycle.md).
+
 After `example.com` and `example.org` are configured, list them with `Get-DkimSignerDomain`. `-Domain` keeps the named domains. `-PrivateKeyFile`, or its alias `-Key`, keeps domains that use that key file. Both filters accept more than one value, ignore case, and accept `*` and `?`. When both filters are given, a domain must match both. The listing below is sample output:
 
 ```powershell
@@ -129,7 +131,7 @@ You can add as many domain items as you need. For each domain item, the domain, 
 
 The selector is a DNS name. Each label may contain letters, digits and hyphens, and is 1 to 63 characters long. `Set-DkimSignerDomain` also still accepts underscores, which earlier versions allowed.
 
-`Test-DkimSignerDns` looks up `selector._domainkey.domain` and compares the `p=` value with the suggested record. It reads every TXT record and joins the character-strings of a long key. By default it queries the Windows resolver. Pass `-ExchangeDns` to query Exchange `ExternalDNSServers` first, then `InternalDNSServers`. If those lists are empty or Exchange cannot be queried, the check uses Windows DNS. An empty Exchange list is normal when transport uses the DNS servers of the network adapters.
+`Test-DkimSignerDns` looks up `selector._domainkey.domain` and compares the `p=` value with the suggested record. That name can hold the DKIM TXT, or a CNAME to another name that holds the TXT. A CNAME cannot share its name with a TXT or any other record type. It reads every TXT record and joins the character-strings of a long key. By default it queries the Windows resolver. Pass `-ExchangeDns` to query Exchange `ExternalDNSServers` first, then `InternalDNSServers`. If those lists are empty or Exchange cannot be queried, the check uses Windows DNS. An empty Exchange list is normal when transport uses the DNS servers of the network adapters.
 
 This path may be relative or absolute.
 

@@ -11,7 +11,7 @@
     Earlier output is removed first, so files from older dependency versions can't end up in the zips.
     After the build, MSTest and Pester run unless -SkipTests is set. Pester 5 tests the PowerShell commands.
     A Release build creates in -OutputPath:
-      dkim-exchange-<version>.zip      DkimSigner PowerShell module folder, with the agent, configuration libraries, and CycloneDX SBOM inside it
+      DkimSigner-Exchange-<version>.zip      DkimSigner PowerShell module folder, with the agent, configuration libraries, and CycloneDX SBOM inside it
 
 .EXAMPLE
     .\build\build.ps1

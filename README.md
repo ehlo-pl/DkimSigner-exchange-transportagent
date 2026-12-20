@@ -1,10 +1,12 @@
 ﻿# DKIM Signing Transport Agent for Exchange Server SE
 
+<p><strong><span style="color: red;">THIS IS NOT YET SUFFICIENTLY TESTED AND DOCUMENTED. TEST IT, BUT DO NOT USE IT IN PRODUCTION YET.</span></strong></p>
+
 This repository continues development of [Pro/dkim-exchange](https://github.com/Pro/dkim-exchange), which has had no new release since 3.4.0 (April 2022 or January 2024 for minor changes).
 
-* Version 3.5.0 and later are published on this repository's [Releases](https://github.com/ehlo-pl/dkim-exchange-transportagent/releases) page under the new maintenance team (or single person - depend on volunteners number). I do not upgrade to 4.0 as fundamental value of that software do not change - Exchange.DkimSigner had only minor fixes and MIMEKit, BouncyCastle upgrades.
+* Version 3.5.0 and later are published on this repository's [Releases](https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/releases) page under the new maintenance team (or single person - depend on volunteners number). I do not upgrade to 4.0 as fundamental value of that software do not change - Exchange.DkimSigner had only minor fixes and MIMEKit, BouncyCastle upgrades.
 * Version 3.4.0 and earlier, and the Wiki, remain in the original repository.
-* The configuration tool in 3.4.0 and earlier checks the original repository for updates, so it won't offer 3.5.0 or later. To upgrade, download `dkim-exchange-<version>.zip` from the Releases page.
+* The configuration tool in 3.4.0 and earlier checks the original repository for updates, so it won't offer 3.5.0 or later. To upgrade, download `DkimSigner-Exchange-<version>.zip` from the Releases page.
 
 ## About
 
@@ -47,6 +49,6 @@ You need Visual Studio 2022 or its Build Tools, the .NET Framework 4.8 targeting
 .\build\build.ps1
 ```
 
-This builds the solution, runs the tests and creates `dist\dkim-exchange-<version>.zip`. The zip contains the `DkimSigner` PowerShell module. `ExchangeDkimSigner.dll` and `DkimSigner.Cli.dll` are inside that module. The documentation is one HTML file in the module folder, named `dkim-exchange-<version>.html`. The same folder contains the CycloneDX SBOM `dkim-exchange-<version>.cdx.json`. Install with `Import-Module .\DkimSigner\DkimSigner.psd1` and `Install-DkimSigner` (install folder remains the same).
+This builds the solution, runs the tests and creates `dist\DkimSigner-Exchange-<version>.zip`. The zip contains the `DkimSigner` PowerShell module. `ExchangeDkimSigner.dll` and `DkimSigner.Cli.dll` are inside that module. The documentation is one HTML file in the module folder, named `DkimSigner-Exchange-<version>.html`. The same folder contains the CycloneDX SBOM `DkimSigner-Exchange-<version>.cdx.json`. Packaging also writes `assets\DkimSigner-Exchange.cdx.json` without a version in the file name. Install with `Import-Module .\DkimSigner\DkimSigner.psd1` and `Install-DkimSigner` (install folder remains the same).
 
 GitHub Actions runs the same script. The package is attached to each workflow run.

@@ -8,6 +8,7 @@
 * [Uninstalling](Uninstalling.md)
 * [Updating/Upgrading](Updating-Upgrading.md)
 * [Configuration](Configuration.md)
+* [Domain lifecycle](Domain-Lifecycle.md)
 * [Transport agent internals](tranport-agent-internals.md)
 * [Troubleshooting](Troubleshooting.md)
 * [Contributing](Contributing.md)

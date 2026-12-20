@@ -1,0 +1,415 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:0249bfd0-1f34-44ee-8bc5-ef44fbb85a87",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-20T09:50:25Z",
+    "tools": [
+      {
+        "name": "build/sbom.ps1",
+        "vendor": "dkim-exchange",
+        "version": "3.5.0.7"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7",
+      "name": "dkim-exchange",
+      "version": "3.5.0.7",
+      "description": "Exchange DKIM Signer PowerShell module, transport agent, and configuration library.",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ],
+      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7",
+      "externalReferences": [
+        {
+          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent",
+          "type": "vcs"
+        },
+        {
+          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/master/LICENSE",
+          "type": "license"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/BouncyCastle.Cryptography@2.7.0#BouncyCastle.Cryptography.dll",
+      "name": "BouncyCastle.Cryptography",
+      "version": "2.7.0",
+      "hashes": [
+        {
+          "content": "4f96977e9c67334742c683410b3a361258219f0d3084a5e0bc10fba96cf23a0d",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:nuget/BouncyCastle.Cryptography@2.7.0",
+      "publisher": "Legion of the Bouncy Castle Inc.",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "BouncyCastle.Cryptography.dll",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.Cli.dll",
+      "name": "DkimSigner.Cli",
+      "version": "3.5.0.7",
+      "hashes": [
+        {
+          "content": "71ba39d131708785526d7ced242f353c89504079f43bc807f2fb304489598a46",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.Cli.dll",
+      "publisher": "dkim-exchange",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "DkimSigner.Cli.dll",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psd1",
+      "name": "DkimSigner.psd1",
+      "version": "3.5.0.7",
+      "hashes": [
+        {
+          "content": "920a54ddf68f330f3e0d192415463572047a827881dcd795d223542ed5696f6a",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psd1",
+      "publisher": "dkim-exchange",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "DkimSigner.psd1",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psm1",
+      "name": "DkimSigner.psm1",
+      "version": "3.5.0.7",
+      "hashes": [
+        {
+          "content": "5c2e73e50914dc4cdecb7cdda5386b8f167a7e1793314c1e410940022c9ff3e7",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psm1",
+      "publisher": "dkim-exchange",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "DkimSigner.psm1",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/DnsClient@1.8.0#DnsClient.dll",
+      "name": "DnsClient",
+      "version": "1.8.0",
+      "hashes": [
+        {
+          "content": "2e6ccdf4266dec3561078f965c5e730ca5b6f34a2f89d271ad817c8dcb119fda",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:nuget/DnsClient@1.8.0",
+      "publisher": "MichaCo",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "DnsClient.dll",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=ExchangeDkimSigner.dll",
+      "name": "ExchangeDkimSigner",
+      "version": "3.5.0.7",
+      "hashes": [
+        {
+          "content": "bb5808e8bc3bd4ee2dcfaf153b534d1bdcb85f39cc7714ed62c360951cc167ef",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=ExchangeDkimSigner.dll",
+      "publisher": "dkim-exchange",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-or-later"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "ExchangeDkimSigner.dll",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/MimeKit@5.1.1#MimeKit.Core.dll",
+      "name": "MimeKit.Core",
+      "version": "5.1.1",
+      "hashes": [
+        {
+          "content": "b26ac5603cce2b7b3fa4a2f0b77abbd0adecbb9725272730c43533303a2bef14",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:nuget/MimeKit@5.1.1",
+      "publisher": "Jeffrey Stedfast",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "MimeKit.Core.dll",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/MimeKit@5.1.1#MimeKit.Cryptography.dll",
+      "name": "MimeKit.Cryptography",
+      "version": "5.1.1",
+      "hashes": [
+        {
+          "content": "f1bec66d8dd1269e3803a32fc2239b823a9beeac62cb3b299703a11679066582",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:nuget/MimeKit@5.1.1",
+      "publisher": "Jeffrey Stedfast",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "MimeKit.Cryptography.dll",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Buffers@4.6.1#System.Buffers.dll",
+      "name": "System.Buffers",
+      "version": "4.6.1",
+      "hashes": [
+        {
+          "content": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:nuget/System.Buffers@4.6.1",
+      "publisher": "Microsoft",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "System.Buffers.dll",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Memory@4.6.3#System.Memory.dll",
+      "name": "System.Memory",
+      "version": "4.6.3",
+      "hashes": [
+        {
+          "content": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:nuget/System.Memory@4.6.3",
+      "publisher": "Microsoft",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "System.Memory.dll",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Numerics.Vectors@4.6.1#System.Numerics.Vectors.dll",
+      "name": "System.Numerics.Vectors",
+      "version": "4.6.1",
+      "hashes": [
+        {
+          "content": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:nuget/System.Numerics.Vectors@4.6.1",
+      "publisher": "Microsoft",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "System.Numerics.Vectors.dll",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.1.2#System.Runtime.CompilerServices.Unsafe.dll",
+      "name": "System.Runtime.CompilerServices.Unsafe",
+      "version": "6.1.2",
+      "hashes": [
+        {
+          "content": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf",
+          "alg": "SHA-256"
+        }
+      ],
+      "purl": "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.1.2",
+      "publisher": "Microsoft",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "value": "System.Runtime.CompilerServices.Unsafe.dll",
+          "name": "dkim-exchange:file"
+        }
+      ]
+    },
+    {
+      "description": "Required runtime. Not shipped in the package.",
+      "name": ".NET Framework",
+      "type": "platform",
+      "version": "4.8",
+      "bom-ref": "pkg:generic/dotnet-framework@4.8",
+      "purl": "pkg:generic/dotnet-framework@4.8"
+    },
+    {
+      "bom-ref": "pkg:generic/exchange-server-se",
+      "type": "platform",
+      "name": "Exchange Server Subscription Edition",
+      "description": "Required host. Not shipped in the package."
+    },
+    {
+      "description": "Required to run the DkimSigner module. Not shipped in the package.",
+      "name": "Windows PowerShell",
+      "type": "platform",
+      "version": "5.1",
+      "bom-ref": "pkg:generic/windows-powershell@5.1",
+      "purl": "pkg:generic/windows-powershell@5.1"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7",
+      "dependsOn": [
+        "pkg:nuget/BouncyCastle.Cryptography@2.7.0#BouncyCastle.Cryptography.dll",
+        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.Cli.dll",
+        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psd1",
+        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=DkimSigner.psm1",
+        "pkg:nuget/DnsClient@1.8.0#DnsClient.dll",
+        "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.7?file_name=ExchangeDkimSigner.dll",
+        "pkg:nuget/MimeKit@5.1.1#MimeKit.Core.dll",
+        "pkg:nuget/MimeKit@5.1.1#MimeKit.Cryptography.dll",
+        "pkg:nuget/System.Buffers@4.6.1#System.Buffers.dll",
+        "pkg:nuget/System.Memory@4.6.3#System.Memory.dll",
+        "pkg:nuget/System.Numerics.Vectors@4.6.1#System.Numerics.Vectors.dll",
+        "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.1.2#System.Runtime.CompilerServices.Unsafe.dll",
+        "pkg:generic/dotnet-framework@4.8",
+        "pkg:generic/exchange-server-se",
+        "pkg:generic/windows-powershell@5.1"
+      ]
+    }
+  ]
+}

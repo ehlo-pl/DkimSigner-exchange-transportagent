@@ -1,6 +1,6 @@
 # Updating the Transport Agent
 
-To update, extract the new `dkim-exchange-<version>.zip` and run `Install-DkimSigner` from the extracted `DkimSigner` module. Settings and keys in `C:\Program Files\Exchange DkimSigner` are kept.
+To update, extract the new `DkimSigner-Exchange-<version>.zip` and run `Install-DkimSigner` from the extracted `DkimSigner` module. Settings and keys in `C:\Program Files\Exchange DkimSigner` are kept.
 
 ## Updating from version 2.* to 3.*
 

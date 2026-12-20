@@ -4,16 +4,16 @@ The release is a PowerShell module. The Exchange agent and the configuration lib
 
 Release packages:
 
-* `dkim-exchange-<version>.zip`: one folder, `DkimSigner`, containing `DkimSigner.psd1`, `DkimSigner.psm1`, `ExchangeDkimSigner.dll`, `DkimSigner.Cli.dll`, and their dependencies. `DkimSigner\dkim-exchange-<version>.html` is the documentation, and `DkimSigner\dkim-exchange-<version>.cdx.json` is the CycloneDX software bill of materials.
+* `DkimSigner-Exchange-<version>.zip`: one folder, `DkimSigner`, containing `DkimSigner.psd1`, `DkimSigner.psm1`, `ExchangeDkimSigner.dll`, `DkimSigner.Cli.dll`, and their dependencies. `DkimSigner\DkimSigner-Exchange-<version>.html` is the documentation, and `DkimSigner\DkimSigner-Exchange-<version>.cdx.json` is the CycloneDX software bill of materials.
 * `SHA256SUMS.txt`: SHA-256 hash of that zip.
 
 ## Install
 
-1. Download `dkim-exchange-<version>.zip` from the [releases page](https://github.com/ehlo-pl/dkim-exchange-transportagent/releases).
+1. Download `DkimSigner-Exchange-<version>.zip` from the [releases page](https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/releases).
 2. Put `SHA256SUMS.txt` from the same release next to the zip and compare the hash:
-   `Get-FileHash .\dkim-exchange-<version>.zip`
+   `Get-FileHash .\DkimSigner-Exchange-<version>.zip`
 3. Remove the download mark if Windows added one:
-   `Unblock-File .\dkim-exchange-<version>.zip`
+   `Unblock-File .\DkimSigner-Exchange-<version>.zip`
 4. Extract the zip.
 5. In an elevated Exchange Management Shell, from the extracted folder:
 
