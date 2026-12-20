@@ -44,7 +44,7 @@ LAB01 send ------------------------> EDGE01 ----------------> LAB01 sink
 
 Download them on a machine with internet access:
 
-1. `dkim-exchange-<version>.zip` and `SHA256SUMS.txt` from the [releases page](https://github.com/ehlo-pl/dkim-exchange-transportagent/releases), and the same for the previous version (for test U-01).
+1. `DkimSigner-Exchange-<version>.zip` and `SHA256SUMS.txt` from the [releases page](https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/releases), and the same for the previous version (for test U-01).
 2. [`tests/Integration/dkimlab.py`](../tests/Integration/dkimlab.py) from the tag that you are testing.
 3. The Python packages. Use the same operating system and Python version as on `LAB01`:
 
@@ -145,9 +145,9 @@ The agent logs the warning about a sender that isn't internal **once per hour an
 
 | ID | Do | Expect |
 |---|---|---|
-| I-01 | Compare `Get-FileHash .\dkim-exchange-<version>.zip` with `SHA256SUMS.txt`. | Same hash |
-| I-02 | Remove the download mark with `Unblock-File .\dkim-exchange-<version>.zip`, then extract the zip into the folder next to it that Windows suggests. `Import-Module .\DkimSigner\DkimSigner.psd1`. | The module imports. `Get-Command -Module DkimSigner` lists the exported commands. |
-| I-03 | Run `Install-DkimSigner -Path .\dkim-exchange-<version>.zip`. | The agent is registered and enabled. `C:\Program Files\Exchange DkimSigner` contains the module and does not contain `Configuration.DkimSigner.exe`. |
+| I-01 | Compare `Get-FileHash .\DkimSigner-Exchange-<version>.zip` with `SHA256SUMS.txt`. | Same hash |
+| I-02 | Remove the download mark with `Unblock-File .\DkimSigner-Exchange-<version>.zip`, then extract the zip into the folder next to it that Windows suggests. `Import-Module .\DkimSigner\DkimSigner.psd1`. | The module imports. `Get-Command -Module DkimSigner` lists the exported commands. |
+| I-03 | Run `Install-DkimSigner -Path .\DkimSigner-Exchange-<version>.zip`. | The agent is registered and enabled. `C:\Program Files\Exchange DkimSigner` contains the module and does not contain `Configuration.DkimSigner.exe`. |
 | I-04 | Run the checks below. | As described there |
 | I-05 | `Import-Module DkimSigner` and `Get-DkimSignerConfig`. | The settings are returned, and there is no unhandled error. |
 

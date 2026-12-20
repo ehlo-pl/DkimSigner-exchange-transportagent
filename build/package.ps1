@@ -4,10 +4,10 @@
 
 .DESCRIPTION
     Creates in -OutputPath:
-      dkim-exchange-<version>.zip      DkimSigner PowerShell module, with the agent and configuration libraries inside it
-      SHA256SUMS.txt                   hash of that zip
+      DkimSigner-Exchange-<version>.zip      DkimSigner PowerShell module, with the agent and configuration libraries inside it
+      SHA256SUMS.txt                         hash of that zip
 
-    The zip also contains a CycloneDX SBOM, dkim-exchange-<version>.cdx.json, generated from the staged module files.
+    The zip also contains a CycloneDX SBOM, DkimSigner-Exchange-<version>.cdx.json, generated from the staged module files.
 
     Fails if a required file is missing or the configuration library and the agent have different versions.
 
@@ -53,10 +53,12 @@ $versions = 'src\Configuration.DkimSigner.Cli\bin\Release\DkimSigner.Cli.dll',
 if ($versions[0] -ne $versions[1]) {
     throw "Version mismatch: configuration library $($versions[0]), agent $($versions[1])."
 }
-$name = "dkim-exchange-$($versions[0])"
+$name = "DkimSigner-Exchange-$($versions[0])"
 
 New-Item -ItemType Directory -Force $OutputPath | Out-Null
 $OutputPath = (Resolve-Path $OutputPath).Path
+Get-ChildItem -LiteralPath $OutputPath -Filter 'dkim-exchange-*.zip' -ErrorAction SilentlyContinue |
+    Remove-Item -Force
 $fullZip = Join-Path $OutputPath "$name.zip"
 if (Test-Path $fullZip) { Remove-Item $fullZip }
 $oldConfigZip = Join-Path $OutputPath 'Configuration.DkimSigner.zip'

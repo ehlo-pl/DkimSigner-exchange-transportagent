@@ -30,6 +30,8 @@ Use 4 only while debugging. Level 0 writes nothing. The agent reloads `settings.
 
 If the source is missing, install did not finish or the agent could not create it. Run `Install-DkimSigner` again, send one message, and query the log again.
 
+If `Test-DkimSignerDns` reports no record or a key mismatch, leave the domain unsigned until DNS matches. The selector name is `selector._domainkey.domain`. That name holds either the DKIM TXT or a CNAME to another name that holds the TXT. A CNAME cannot share the selector name with a TXT or any other record type. See [Domain lifecycle](Domain-Lifecycle.md).
+
 # Installation script problems
 
 ## Could not load file or assembly... HRESULT: 0x80131515

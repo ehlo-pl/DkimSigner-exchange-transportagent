@@ -2,7 +2,7 @@
 
 This document contains guidelines and helpful information for contributing to the dkim-exchange project.
 
-The 18 December 2026 whole-application review is in [docs/code-review](code-review/README.md).
+The 18 December 2026 whole-application review is in [docs/code-review](code-review/README.md). Internal operating notes, including the domain lifecycle runbook, are in [docs/internal](internal/Domain-Lifecycle.md).
 
 #### Table Of Contents
 
@@ -212,11 +212,11 @@ Releases are built by GitHub Actions (`.github/workflows/release.yml`), not on y
 4. Check the draft, write the release notes and publish it as a pre-release.
 5. Test it on an Exchange server, for example with the [scenario for a standalone Edge Transport server](Integration-Test-Edge.md). After that, remove the pre-release flag. The configuration tool then offers it as an update.
 
-The configuration tool installs only releases with a file named `dkim-exchange-<version>.zip`, so don't rename it.
+Install from a file named `DkimSigner-Exchange-<version>.zip`. Do not rename the release package.
 
 Configuration tools up to version 3.5.1 install from the source code of the tag and need the compiled files in it. They can't update to releases made this way. Users of those versions have to download the new package once.
 
-To check where a package was built, use the GitHub CLI: `gh attestation verify dkim-exchange-<version>.zip --repo ehlo-pl/dkim-exchange-transportagent`
+To check where a package was built, use the GitHub CLI: `gh attestation verify DkimSigner-Exchange-<version>.zip --repo ehlo-pl/DkimSigner-exchange-transportagent`
 
 ### Debugging
 If you want to debug the .dll on your Exchange Server, you need to install [Visual Studio Remote Debugging](http://msdn.microsoft.com/en-us/library/vstudio/bt727f1t.aspx) on the Server.
