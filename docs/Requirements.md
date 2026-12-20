@@ -10,4 +10,6 @@ On Windows Server 2022 and 2025, .NET Framework 4.8.1 is the version Microsoft r
 
 Install and configuration use the `DkimSigner` PowerShell module in an elevated Exchange Management Shell.
 
+For now the project focuses on sending mail from Edge Transport servers. Mailbox servers and other machines that act as MX hosts are outside that current focus.
+
 See [Supported versions](Supported-Versions.md) for earlier Exchange releases.

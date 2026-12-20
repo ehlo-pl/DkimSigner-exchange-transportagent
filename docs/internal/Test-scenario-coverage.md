@@ -34,10 +34,10 @@ Status meanings:
 | Covered | List configured domains | `Configuration.md` Domains section | `example.com`, `example.org` | Sample `Get-DkimSignerDomain` output is shown. |
 | Covered | Remove a domain and leave the others signing | `Configuration.md` Domains section | `example.com`, `example.org` | Sample removes `example.org` and keeps `example.com`. |
 | Missing | Publish the DNS TXT record | `Configuration.md` mentions `selector._domainkey.domain` | no FQDN example | No sample such as `selector1._domainkey.example.com`. |
-| Covered | Subdomain is not signed by the parent key | `Configuration.md`, `tranport-agent-internals.md` | `example.com`, `sub.example.com` | Covered. Matching is exact. |
+| Covered | Subdomain is not signed by the parent key | `Configuration.md`, `internal/dkimsiginer-tranport-agent-internals.md` | `example.com`, `sub.example.com` | Covered. Matching is exact. |
 | Partial | Unconfigured sender domain stays unsigned | `Integration-Test-Edge.md` only | `other.test`, not `example.net` | Operator docs never say mail from `example.net` is unsigned when only `example.com` and `example.org` are configured. |
 | Partial | Envelope domain differs from the From header | `Configuration.md`, `Integration-Test-Edge.md` | no `example.com` / `example.org` addresses | The rule is described. There is no operator example such as envelope `a@example.com` and From `b@example.net`. |
-| Partial | Case-insensitive domain match | `tranport-agent-internals.md` | `Example.COM`, `example.com` | Only on the internals page, not in `Configuration.md`. |
+| Partial | Case-insensitive domain match | `internal/dkimsiginer-tranport-agent-internals.md` | `Example.COM`, `example.com` | Only on the internals page, not in `Configuration.md`. |
 | Partial | `RequireInternalSender` on or off | `Configuration.md` | none | Behavior is described without a mailbox example on `example.com`. |
 | Partial | One domain key missing, the other still signs | `Configuration.md` | none | The reload rule is stated. It is not shown with `example.com` kept and `example.org` skipped. |
 | Covered | Export and import settings and keys | `Configuration.md` | none needed | The zip round trip is documented. Domain names are not required. |

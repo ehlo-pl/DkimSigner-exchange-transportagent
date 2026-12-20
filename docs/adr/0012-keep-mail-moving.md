@@ -11,7 +11,7 @@
 
 ## Context
 
-The 3.5.2 work made transport safer: settings and event-log failures no longer stop transport, and the agent completes the Exchange async context. Later notes in `docs/tranport-agent-internals.md` describe the remaining rewrite risk.
+The 3.5.2 work made transport safer: settings and event-log failures no longer stop transport, and the agent completes the Exchange async context. Later notes in `docs/internal/dkimsiginer-tranport-agent-internals.md` describe the remaining rewrite risk.
 
 ## Decision
 
