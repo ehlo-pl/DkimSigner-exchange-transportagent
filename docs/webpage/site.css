@@ -1,0 +1,24 @@
+/* Page-specific layout on top of the ehlo.pl design system */
+[hidden]{display:none !important}
+.skip-link{position:absolute;left:var(--space-4);top:-40px;z-index:60;background:var(--color-surface);color:var(--color-text);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);border:1px solid var(--color-border)}
+.skip-link:focus{top:var(--space-3)}
+.req-list{margin:0 0 var(--space-5);padding-left:1.2em;color:var(--color-text-muted)}
+.req-list li{margin-bottom:var(--space-2)}
+.compat-heading{margin-top:var(--space-6);font-size:var(--fs-lg)}
+.table-note{margin-top:var(--space-3);font-size:var(--fs-sm)}
+.install-note{margin-top:var(--space-4);font-size:var(--fs-sm)}
+.releases-status{margin-bottom:var(--space-4);font-size:var(--fs-sm)}
+.release-card{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center;justify-content:space-between}
+.release-meta{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.release-meta h3{margin:0;font-size:var(--fs-lg)}
+.release-date{color:var(--color-text-muted);font-size:var(--fs-sm)}
+.release-actions{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.hero h1{font-size:clamp(1.75rem,4vw,2.5rem)}
+@media (max-width:760px){
+  .nav{height:auto}
+  .nav .container{flex-wrap:wrap;padding-top:10px;padding-bottom:10px;row-gap:8px}
+  .nav-brand{flex:1;min-width:0}
+  .nav-actions{margin-left:auto}
+  .nav-links{display:flex;order:3;width:100%;margin-left:0;gap:var(--space-4);flex-wrap:wrap}
+  .hero{padding:var(--space-7) 0 var(--space-6)}
+}

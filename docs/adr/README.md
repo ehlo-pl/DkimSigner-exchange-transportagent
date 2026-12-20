@@ -18,3 +18,5 @@ These notes record why the current product looks the way it does. Operator instr
 | [0012](0012-keep-mail-moving.md) | Keep Exchange mail moving when signing fails |
 
 0001 through 0003 are the decisions named first. 0004 through 0012 are later or earlier product decisions with the same kind of lasting effect.
+
+Please add a new record when a change alters application behavior, including signing, settings reload, keys, sender trust, install, package verification, and other rules an operator or administrator can observe. Use the next number, follow the same headings as the existing records, and add the new file to the table above. The [Code of Conduct](../../.github/CODE_OF_CONDUCT.md) asks for that justification.

@@ -1,15 +1,15 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:3f55ba7f-1c3f-43eb-b1b6-75d46231695b",
+  "serialNumber": "urn:uuid:10a6a7a8-c7db-4354-b5cb-e83d7179eb66",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-20T10:37:24Z",
+    "timestamp": "2026-12-20T10:46:36Z",
     "tools": [
       {
+        "name": "src/build/sbom.ps1",
         "vendor": "dkim-exchange",
-        "version": "3.5.0.8",
-        "name": "src/build/sbom.ps1"
+        "version": "3.5.0.8"
       }
     ],
     "component": {
@@ -28,16 +28,16 @@
       "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.8",
       "externalReferences": [
         {
-          "type": "vcs",
-          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent"
+          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent",
+          "type": "vcs"
         },
         {
-          "type": "website",
-          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent"
+          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent",
+          "type": "website"
         },
         {
-          "type": "license",
-          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/master/LICENSE"
+          "url": "https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/master/LICENSE",
+          "type": "license"
         }
       ]
     }
@@ -50,8 +50,8 @@
       "version": "2.7.0",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "4f96977e9c67334742c683410b3a361258219f0d3084a5e0bc10fba96cf23a0d"
+          "content": "4f96977e9c67334742c683410b3a361258219f0d3084a5e0bc10fba96cf23a0d",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:nuget/BouncyCastle.Cryptography@2.7.0",
@@ -77,8 +77,8 @@
       "version": "3.5.0.8",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "c50300d0df683fd05ae850d3e36e992fc5546e8709b7d8fc398576845e339e4d"
+          "content": "c50300d0df683fd05ae850d3e36e992fc5546e8709b7d8fc398576845e339e4d",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.8?file_name=DkimSigner.Cli.dll",
@@ -104,8 +104,8 @@
       "version": "3.5.0.8",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "17290d8af4ee08bd760b36df20ded08018bc3eb003f52610ebd03599d183a1c1"
+          "content": "17290d8af4ee08bd760b36df20ded08018bc3eb003f52610ebd03599d183a1c1",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.8?file_name=DkimSigner.psd1",
@@ -131,8 +131,8 @@
       "version": "3.5.0.8",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "5c2e73e50914dc4cdecb7cdda5386b8f167a7e1793314c1e410940022c9ff3e7"
+          "content": "5c2e73e50914dc4cdecb7cdda5386b8f167a7e1793314c1e410940022c9ff3e7",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.8?file_name=DkimSigner.psm1",
@@ -158,8 +158,8 @@
       "version": "1.8.0",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "2e6ccdf4266dec3561078f965c5e730ca5b6f34a2f89d271ad817c8dcb119fda"
+          "content": "2e6ccdf4266dec3561078f965c5e730ca5b6f34a2f89d271ad817c8dcb119fda",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:nuget/DnsClient@1.8.0",
@@ -185,8 +185,8 @@
       "version": "3.5.0.8",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "e23770bbcf1bd4933753b48a5704cc3380fd67873f2c37e0a3fb702ef06f2dac"
+          "content": "e23770bbcf1bd4933753b48a5704cc3380fd67873f2c37e0a3fb702ef06f2dac",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.8?file_name=ExchangeDkimSigner.dll",
@@ -212,8 +212,8 @@
       "version": "5.1.1",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "b26ac5603cce2b7b3fa4a2f0b77abbd0adecbb9725272730c43533303a2bef14"
+          "content": "b26ac5603cce2b7b3fa4a2f0b77abbd0adecbb9725272730c43533303a2bef14",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:nuget/MimeKit@5.1.1",
@@ -239,8 +239,8 @@
       "version": "5.1.1",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "f1bec66d8dd1269e3803a32fc2239b823a9beeac62cb3b299703a11679066582"
+          "content": "f1bec66d8dd1269e3803a32fc2239b823a9beeac62cb3b299703a11679066582",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:nuget/MimeKit@5.1.1",
@@ -266,8 +266,8 @@
       "version": "4.6.1",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3"
+          "content": "2d78d770c9cb997199154ae8c018b9f1d1efbc86729f7264dde6dbad2a12cac3",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:nuget/System.Buffers@4.6.1",
@@ -293,8 +293,8 @@
       "version": "4.6.3",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d"
+          "content": "d5e8e4866f9cfa66f7765660f84b210198893e55335487afe5ebda342c0e913d",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:nuget/System.Memory@4.6.3",
@@ -320,8 +320,8 @@
       "version": "4.6.1",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9"
+          "content": "20c2fa81b8c70d651099d762954f285fd4f942e63b2d7217c145dab8d4b2f4c9",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:nuget/System.Numerics.Vectors@4.6.1",
@@ -347,8 +347,8 @@
       "version": "6.1.2",
       "hashes": [
         {
-          "alg": "SHA-256",
-          "content": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf"
+          "content": "08cbd7278b66f1e68425a82d4b97181a4130d93e3dd91831407aba7212ccdacf",
+          "alg": "SHA-256"
         }
       ],
       "purl": "pkg:nuget/System.Runtime.CompilerServices.Unsafe@6.1.2",
@@ -368,30 +368,31 @@
       ]
     },
     {
-      "description": "Required runtime. Not shipped in the package.",
+      "purl": "pkg:generic/dotnet-framework@4.8",
+      "bom-ref": "pkg:generic/dotnet-framework@4.8",
       "version": "4.8",
       "type": "platform",
-      "name": ".NET Framework",
-      "bom-ref": "pkg:generic/dotnet-framework@4.8",
-      "purl": "pkg:generic/dotnet-framework@4.8"
+      "description": "Required runtime. Not shipped in the package.",
+      "name": ".NET Framework"
     },
     {
       "bom-ref": "pkg:generic/exchange-server-se",
-      "type": "platform",
       "description": "Required host. Not shipped in the package.",
+      "type": "platform",
       "name": "Exchange Server Subscription Edition"
     },
     {
-      "description": "Required to run the DkimSigner module. Not shipped in the package.",
+      "purl": "pkg:generic/windows-powershell@5.1",
+      "bom-ref": "pkg:generic/windows-powershell@5.1",
       "version": "5.1",
       "type": "platform",
-      "name": "Windows PowerShell",
-      "bom-ref": "pkg:generic/windows-powershell@5.1",
-      "purl": "pkg:generic/windows-powershell@5.1"
+      "description": "Required to run the DkimSigner module. Not shipped in the package.",
+      "name": "Windows PowerShell"
     }
   ],
   "dependencies": [
     {
+      "ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.8",
       "dependsOn": [
         "pkg:nuget/BouncyCastle.Cryptography@2.7.0#BouncyCastle.Cryptography.dll",
         "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.8?file_name=DkimSigner.Cli.dll",
@@ -408,8 +409,7 @@
         "pkg:generic/dotnet-framework@4.8",
         "pkg:generic/exchange-server-se",
         "pkg:generic/windows-powershell@5.1"
-      ],
-      "ref": "pkg:github/ehlo-pl/DkimSigner-exchange-transportagent@3.5.0.8"
+      ]
     }
   ]
 }

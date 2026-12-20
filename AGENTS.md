@@ -85,7 +85,7 @@ Keep these unless the requested behavior explicitly changes them:
 - Keep private key material, test keys, and release credentials out of source changes and logs. The repository test key in `src/tests/resources/private.pem` is test-only.
 - Do not rename or move package files expected by `src/build/package.ps1` or the configuration installer.
 - Do not bump MimeKit, BouncyCastle, or other package versions unless the task asks for it.
-- After a behavior, install, or support change, update the matching `docs/` page and the unreleased notes in `docs/Changelog.md`.
+- After a behavior, install, or support change, update the matching `docs/` page and the unreleased notes in `docs/Changelog.md`. Justify a change to application behavior with a new record in `docs/adr/`, listed in `docs/adr/README.md`.
 - Do not edit generated output under `bin/`, `obj/`, `dist/`, or `testresults/`.
 - Do not commit, tag, or push unless asked.
 

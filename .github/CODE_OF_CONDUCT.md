@@ -32,6 +32,8 @@ The person who submits a change owns it. That person must:
 
 A change that no person has reviewed and can explain is not ready to merge.
 
+Please justify a change to application behavior in an Architectural Decision Record under [docs/adr](https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/main/docs/adr/README.md). That includes signing, settings reload, keys, sender trust, install, package verification, and other rules an operator or administrator can observe. Please add the next numbered record, list it in the ADR index, and say what changed, why, which alternatives were considered, and what follows afterwards. A pull request that changes behavior without that record is incomplete. Reviewers may kindly ask for the record before merge.
+
 How to contribute is described in [Contributing](../docs/Contributing.md). Operator documentation starts at [docs/Home.md](../docs/Home.md).
 
 ## AI usage
@@ -99,5 +101,6 @@ GitHub issues are currently disabled on this repository. Report a conduct concer
 - [README](https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/main/README.md) — product status, requirements, and repository structure
 - [Contributing](../docs/Contributing.md) — how to build, debug, and propose a change
 - [Documentation](../docs/Home.md) — installation, configuration, and the signing-domain lifecycle
+- [Architectural Decision Records](https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/main/docs/adr/README.md) — why lasting product behavior is the way it is
 - [Security policy](SECURITY.md) — supported versions and private vulnerability reporting
 - [License](https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/blob/main/LICENSE) — LGPL terms

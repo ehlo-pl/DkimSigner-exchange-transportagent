@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="dkimsigner-exchange-transportagent.ehlo.pl avatar"><title>dkimsigner-exchange-transportagent.ehlo.pl</title>
+<g transform="translate(256,256) scale(0.874) translate(-500,-435)">
+<!-- Navy background circle -->
+  <circle cx="500" cy="435" r="205" fill="#143656"/>
+
+  <!-- Open envelope group -->
+  <g id="envelope">
+    <!-- Top open flap (behind letter) -->
+    <path d="M 380 388 L 486 318 Q 500 309 514 318 L 620 388 Z" fill="#FFFFFF"/>
+
+    <!-- White letter card peeking out -->
+    <rect x="404" y="356" width="192" height="128" rx="12" ry="12"
+          fill="#FFFFFF" stroke="#143656" stroke-width="11" stroke-linejoin="round"/>
+
+    <!-- Front envelope body -->
+    <path d="M 374 388 L 374 528 Q 374 544 390 544 L 610 544 Q 626 544 626 528 L 626 388 L 512 466 Q 500 474 488 466 Z"
+          fill="#FFFFFF" stroke="#143656" stroke-width="10" stroke-linejoin="round"/>
+
+    <!-- Bottom diagonal fold lines -->
+    <path d="M 382 537 L 463 451" fill="none" stroke="#143656" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 618 537 L 537 451" fill="none" stroke="#143656" stroke-width="10" stroke-linecap="round"/>
+    <!-- Inner V crease highlight -->
+    <path d="M 374 388 L 488 466 Q 500 474 512 466 L 626 388"
+          fill="none" stroke="#143656" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Original orange swoosh accent (top-right of letter) -->
+  <path d="M 536 396 C 534 352, 566 333, 595 340 C 615 345, 628 358, 635 373 C 620 359, 603 353, 585 354 C 562 356, 545 371, 536 396 Z"
+        fill="#EE7E1A"/>
+
+  <!-- Stamped circular seal on top-left corner of the envelope -->
+  <g id="dkim-seal" transform="translate(446, 368) rotate(-12)">
+    <!-- Outer circle fill & bold orange border -->
+    <circle cx="0" cy="0" r="57" fill="#FFFFFF" stroke="#EE7E1A" stroke-width="9"/>
+    <!-- Inner thin stamp ring -->
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#EE7E1A" stroke-width="2.6"/>
+    <!-- Shield icon -->
+    <path d="M 0 -27 C 11 -24, 20 -22, 26 -21 L 26 -4 C 26 13, 15 24, 0 30 C -15 24, -26 13, -26 -4 L -26 -21 C -20 -22, -11 -24, 0 -27 Z"
+          fill="none" stroke="#EE7E1A" stroke-width="5.2" stroke-linejoin="round"/>
+    <!-- Checkmark inside shield -->
+    <path d="M -11 1 L -3 10 L 13 -9"
+          fill="none" stroke="#EE7E1A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  </g></svg>
