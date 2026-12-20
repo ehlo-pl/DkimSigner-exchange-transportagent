@@ -11,6 +11,8 @@ The 18 December 2026 prior version whole-application review is in [docs/code-rev
   * [Notes for developers](#nodes-for-developers)
   * [How to include support for newer Exchange Versions](#how-to-include-support-for-newer-exchange-versions)
   * [Compiling](#compiling)
+  * [GitHub CI/CD](GitHub-CI-CD.md)
+  * [Creating Releases](#creating-releases)
   * [Debugging](#debugging)
 
 
@@ -204,15 +206,21 @@ To compile the `Configuration.DKIMSigner` executable just go to `Project` menu a
 
 To compile the .dll's for the Exchange Agent, go to `Project` menu and then select `Batch Build`. Make sure all the configurations are selected, then press `Build`. This will automatically link the agent DLLs with the correct version of the Exchange libraries.
 
+The same build also runs from PowerShell with `.\src\build\build.ps1`. GitHub Actions uses that script as well. See [GitHub CI/CD](GitHub-CI-CD.md).
+
 ### Creating Releases
 
-Releases are built by GitHub Actions (`.github/workflows/release.yml`), not on your own computer.
+Releases are built by GitHub Actions (`.github/workflows/release.yml`), not on your own computer. [GitHub CI/CD](GitHub-CI-CD.md) describes what that workflow does.
 
-1. Set the new version in both `AssemblyInfo.cs` files and merge that into `master`.
-2. Tag that commit and push the tag: `git tag -a v3.5.3 -m "Release 3.5.3"` and `git push origin v3.5.3`.
-3. The workflow builds and tests the tag, checks that the tag matches the version, and creates a **draft** pre-release with the package and `SHA256SUMS.txt`.
+1. Set the new version in both `AssemblyInfo.cs` files and in `DkimSigner.psd1`, then merge that into `main`.
+2. Start the release in one of these ways:
+   - Tag that commit and push the tag: `git tag -a v3.5.0.11 -m "Release 3.5.0.11"` and `git push origin v3.5.0.11`.
+   - Or open **Actions → Release → Run workflow**, choose the branch or commit, and leave the tag empty to use `v` plus the built version. You can also type an existing or new `v*` tag that matches that version.
+3. The workflow builds and tests the selected commit, checks that the tag matches the version, and creates a **draft** pre-release with the package and `SHA256SUMS.txt`. A manual run creates the tag at that commit when the tag does not exist yet.
 4. Check the draft, write the release notes and publish it as a pre-release.
 5. Test it on an Exchange server, for example with the [scenario for a standalone Edge Transport server](Integration-Test-Edge.md). After that, remove the pre-release flag. The configuration tool then offers it as an update.
+
+A published release is left unchanged. Convert it back to a draft before running the workflow again for the same tag.
 
 Install from a file named `DkimSigner-Exchange-<version>.zip`. Do not rename the release package.
 

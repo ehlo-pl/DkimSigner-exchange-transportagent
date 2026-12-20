@@ -152,7 +152,7 @@ Production projects set `Deterministic` to true. The agent project no longer ref
 
 The GitHub wiki pages are in `docs/`: Home, Requirements, Supported versions, Installation, Uninstalling, Updating/Upgrading, Configuration, Troubleshooting, Contributing, and Changelog. New pages:
 
-* `docs\tranport-agent-internals.md` — what the agent does, message-loss risk, and a walkthrough of the signing code. The filename keeps the original spelling.
+* `docs\internal\dkimsiginer-tranport-agent-internals.md` — what the agent does, message-loss risk, and a walkthrough of the signing code.
 * `docs\Integration-Test-Edge.md` — lab install and mail-flow checks.
 * `docs\code-review\` — 18 December 2026 review findings and follow-up status.
 * `docs\Test-scenario-coverage.md` — which operator scenarios the docs cover, using `example.com` and `example.org`.

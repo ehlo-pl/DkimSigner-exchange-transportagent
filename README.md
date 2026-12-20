@@ -23,6 +23,8 @@ DKIM Signing Transport Agent for Exchange Server SE is compatible with the follo
 
 It requires .NET Framework 4.8 or later, which is available for Windows Server 2019 and later.
 
+For now the project focuses on sending mail from Edge Transport servers. Mailbox servers and other machines that act as MX hosts are outside that current focus.
+
 If you run an earlier version of Exchange:
 * Exchange Server 2019, Exchange Server 2016 (CU13 and later) or Exchange Server 2013 (CU23 and later): use [Exchange DKIM Signer 3.4.0](https://github.com/Pro/dkim-exchange/releases/tag/v3.4.0).
 * Older versions: use [Exchange DKIM Signer 3.3.4](https://github.com/Pro/dkim-exchange/releases/tag/v3.3.4).
@@ -43,7 +45,7 @@ AI tools may be used when contributing. A person still has to review the change 
 
 ## Repository structure
 
-* [`.github/`](.github/) — CI, tag-driven release, Dependabot, the [Code of Conduct](.github/CODE_OF_CONDUCT.md), and the [security policy](.github/SECURITY.md)
+* [`.github/`](.github/) — CI, release from a version tag or a manual run, Dependabot, the [Code of Conduct](.github/CODE_OF_CONDUCT.md), and the [security policy](.github/SECURITY.md)
 * [`docs/`](docs/Home.md) — operator and contributor documentation
 * [`src/Exchange.DkimSigner/`](src/Exchange.DkimSigner/) — Exchange routing agent, DKIM signing, settings, logging, and key helpers
 * [`src/Configuration.DkimSigner.Cli/`](src/Configuration.DkimSigner.Cli/) — configuration library used by the PowerShell module
@@ -68,4 +70,4 @@ You need Visual Studio 2022 or its Build Tools, the .NET Framework 4.8 targeting
 
 This builds the solution, runs the tests and creates `dist\DkimSigner-Exchange-<version>.zip`. The zip contains the `DkimSigner` PowerShell module. `ExchangeDkimSigner.dll` and `DkimSigner.Cli.dll` are inside that module. The documentation is one HTML file in the module folder, named `DkimSigner-Exchange-<version>.html`. The same folder contains the CycloneDX SBOM `DkimSigner-Exchange-<version>.cdx.json`. Packaging also writes `src\assets\DkimSigner-Exchange.cdx.json` without a version in the file name. Install with `Import-Module .\DkimSigner\DkimSigner.psd1` and `Install-DkimSigner` (install folder remains the same).
 
-GitHub Actions runs the same script. The package is attached to each workflow run.
+GitHub Actions runs the same script. The package is attached to each workflow run. [GitHub CI/CD](docs/GitHub-CI-CD.md) describes the CI and release workflows.

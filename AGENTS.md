@@ -16,7 +16,7 @@ This repository contains a Microsoft Exchange transport agent. The release is di
 - `src/build/` - PowerShell build and package scripts.
 - `src/assets/` - unversioned CycloneDX SBOM kept for git history.
 - `docs/` - project documentation, including `docs/code-review/` for the 18 December 2026 review and its follow-up status.
-- `.github/workflows/` - CI and tag-driven release.
+- `.github/workflows/` - CI and release from a version tag or a manual run. The description is in `docs/GitHub-CI-CD.md`.
 - `.github/SECURITY.md` - supported versions and private vulnerability reporting.
 - `.github/CODE_OF_CONDUCT.md` - community standards, contribution rules, and AI use. A human must still control and test the change.
 - `DkimSigner.sln` - Visual Studio solution.
@@ -137,8 +137,8 @@ When changing one of these files, verify both the Exchange agent and CLI library
 - Those assemblies must use the same version. `src/build/package.ps1` fails the build if the configuration library and the agent differ.
 - `DkimSigner.psd1` `ModuleVersion` uses that same version.
 - If the current branch is `b<major>.<minor>.<build>.<revision>` and that version is newer than the source versions, `src/build/build.ps1` writes the branch version without the `b` prefix into both assemblies and the module.
-- Releases are tag-driven through `.github/workflows/release.yml`. Update both assembly versions before tagging.
-- Create and push a matching tag such as `v3.5.3`; do not rename generated package files.
+- Releases are built by `.github/workflows/release.yml`. Update both assembly versions before a release.
+- Start a release by pushing a matching tag such as `v3.5.3`, or by running that workflow from the Actions tab on a branch or commit. A manual run uses `v` plus the built version unless a matching tag is given, and creates the tag at the built commit when it does not exist yet. Do not rename generated package files.
 - Release workflow output is a draft prerelease. Publishing and removing the prerelease flag are manual follow-up steps.
 
 ## Pull requests

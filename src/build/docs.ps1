@@ -26,6 +26,7 @@ $order = @(
     'docs\Domain-Lifecycle.md',
     'docs\Troubleshooting.md',
     'docs\Contributing.md',
+    'docs\GitHub-CI-CD.md',
     '.github\CODE_OF_CONDUCT.md',
     '.github\SECURITY.md'
 ) | Where-Object {

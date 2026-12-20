@@ -1,18 +1,32 @@
 name: Release
 
-# Builds the packages from a version tag and puts them in a draft release.
+# Builds the packages and puts them in a draft release.
+# A v* tag push starts this automatically. Maintainers can also run it from the
+# Actions tab on a branch or commit; the tag is then v plus the built version.
 # Nothing is public until someone checks the draft and publishes it.
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing or new release tag (v3.5.0.11). Leave empty to use v plus the built version.
+        required: false
+        type: string
 
 permissions:
   contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   build:
     name: Build and test
     runs-on: windows-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,15 +40,39 @@ jobs:
         shell: pwsh
         run: ./src/build/build.ps1 -OutputPath dist
 
-      - name: Check that the tag matches the version
+      - name: Check that the release tag matches the version
+        id: version
         shell: pwsh
         env:
-          TAG: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
         run: |
-          $package = "dist/DkimSigner-Exchange-$($env:TAG -replace '^v', '').zip"
-          if (-not (Test-Path $package)) {
-            throw "Tag $env:TAG doesn't match the built version: $((Get-ChildItem dist/DkimSigner-Exchange-*.zip).Name)"
+          $packages = @(Get-ChildItem dist/DkimSigner-Exchange-*.zip)
+          if ($packages.Count -ne 1) {
+            throw "Expected one release package, found $($packages.Count)."
           }
+          if ($packages[0].Name -notmatch '^DkimSigner-Exchange-(.+)\.zip$') {
+            throw "Unexpected package name $($packages[0].Name)."
+          }
+
+          $builtTag = "v$($Matches[1])"
+          if ($env:EVENT_NAME -eq 'workflow_dispatch') {
+            $tag = if ($env:INPUT_TAG) { $env:INPUT_TAG.Trim() } else { $builtTag }
+          }
+          else {
+            $tag = $env:REF_NAME
+          }
+
+          if ($tag -notmatch '^v\d+\.\d+\.\d+(\.\d+)?$') {
+            throw "Release tag must look like v3.5.0.11, got '$tag'."
+          }
+          if ($tag -ne $builtTag) {
+            throw "Tag $tag doesn't match the built version: $($packages[0].Name)"
+          }
+
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "tag=$tag"
+          Write-Host "Release tag $tag matches $($packages[0].Name)"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -73,5 +111,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/*.zip dist/SHA256SUMS.txt --draft --prerelease --verify-tag --title "$TAG" --generate-notes
+          TAG: ${{ needs.build.outputs.tag }}
+          TARGET: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            draft=$(gh release view "$TAG" --json isDraft --jq .isDraft)
+            if [ "$draft" != "true" ]; then
+              echo "Release $TAG is already published. Convert it back to a draft before replacing its files."
+              exit 1
+            fi
+            gh release upload "$TAG" dist/*.zip dist/SHA256SUMS.txt --clobber
+            exit 0
+          fi
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            # Creates the tag at the commit that was built when the tag is not there yet.
+            gh release create "$TAG" dist/*.zip dist/SHA256SUMS.txt --draft --prerelease --target "$TARGET" --title "$TAG" --generate-notes
+          else
+            gh release create "$TAG" dist/*.zip dist/SHA256SUMS.txt --draft --prerelease --verify-tag --title "$TAG" --generate-notes
+          fi
