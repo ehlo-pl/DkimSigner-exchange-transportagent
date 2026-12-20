@@ -1,5 +1,7 @@
 ﻿# DKIM Signing Transport Agent for Exchange Server SE
 
+<p><strong><span style="color: red;">THIS IS NOT YET SUFFICIENTLY TESTED AND DOCUMENTED. TEST IT, BUT DO NOT USE IT IN PRODUCTION YET.</span></strong></p>
+
 This repository continues development of [Pro/dkim-exchange](https://github.com/Pro/dkim-exchange), which has had no new release since 3.4.0 (April 2022 or January 2024 for minor changes).
 
 * Version 3.5.0 and later are published on this repository's [Releases](https://github.com/ehlo-pl/DkimSigner-exchange-transportagent/releases) page under the new maintenance team (or single person - depend on volunteners number). I do not upgrade to 4.0 as fundamental value of that software do not change - Exchange.DkimSigner had only minor fixes and MIMEKit, BouncyCastle upgrades.
