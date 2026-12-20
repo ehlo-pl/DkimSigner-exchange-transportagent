@@ -212,6 +212,8 @@ The same build also runs from PowerShell with `.\src\build\build.ps1`. GitHub Ac
 
 Releases are built by GitHub Actions (`.github/workflows/release.yml`), not on your own computer. [GitHub CI/CD](GitHub-CI-CD.md) describes what that workflow does.
 
+To enforce a release from a local branch, run `.\src\build\enforce-gh-release.ps1 3.5.0.11`. The script checks that you are on a local branch, runs `.\src\build\build.ps1`, then uses GitHub CLI to make sure that release has `DkimSigner-Exchange-3.5.0.11.zip` and `SHA256SUMS.txt`.
+
 1. Set the new version in both `AssemblyInfo.cs` files and in `DkimSigner.psd1`, then merge that into `main`.
 2. Start the release in one of these ways:
    - Tag that commit and push the tag: `git tag -a v3.5.0.11 -m "Release 3.5.0.11"` and `git push origin v3.5.0.11`.

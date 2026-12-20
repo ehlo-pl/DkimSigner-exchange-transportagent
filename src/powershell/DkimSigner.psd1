@@ -1,6 +1,6 @@
 @{
     RootModule = 'DkimSigner.psm1'
-    ModuleVersion = '3.5.0.11'
+    ModuleVersion = '3.5.0.12'
     GUID = '9c4e2b71-6a18-4f0d-8b55-1d7e3c9a2046'
     Author = 'dkim-exchange'
     CompanyName = 'dkim-exchange'

@@ -53,6 +53,14 @@ The Git remote is `ehlo-pl/DkimSigner-exchange-transportagent`. Release packages
  .\src\build\build.ps1 -Configuration Release -SkipTests
  ```
 
+- Enforce a GitHub release that contains the zip and `SHA256SUMS.txt`:
+
+ ```powershell
+ .\src\build\enforce-gh-release.ps1 3.5.0.11
+ ```
+
+ The script requires a local branch, runs `src\build\build.ps1`, then uses GitHub CLI.
+
 - Run tests only after the matching configuration is built:
 
  ```powershell
@@ -138,7 +146,7 @@ When changing one of these files, verify both the Exchange agent and CLI library
 - `DkimSigner.psd1` `ModuleVersion` uses that same version.
 - If the current branch is `b<major>.<minor>.<build>.<revision>` and that version is newer than the source versions, `src/build/build.ps1` writes the branch version without the `b` prefix into both assemblies and the module.
 - Releases are built by `.github/workflows/release.yml`. Update both assembly versions before a release.
-- Start a release by pushing a matching tag such as `v3.5.3`, or by running that workflow from the Actions tab on a branch or commit. A manual run uses `v` plus the built version unless a matching tag is given, and creates the tag at the built commit when it does not exist yet. Do not rename generated package files.
+- Start a release by pushing a matching tag such as `v3.5.3`, by running that workflow from the Actions tab on a branch or commit, or with `.\src\build\enforce-gh-release.ps1 <version>`. A manual run uses `v` plus the built version unless a matching tag is given, and creates the tag at the built commit when it does not exist yet. Do not rename generated package files.
 - Release workflow output is a draft prerelease. Publishing and removing the prerelease flag are manual follow-up steps.
 
 ## Pull requests
