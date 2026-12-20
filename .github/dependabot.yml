@@ -8,6 +8,6 @@ updates:
     directories:
       - /src/Configuration.DkimSigner.Cli
       - /src/Exchange.DkimSigner
-      - /tests/DkimSigner.Tests
+      - /src/tests/DkimSigner.Tests
     schedule:
       interval: monthly

@@ -118,6 +118,6 @@ obj/
 .vs/
 
 
-# Release zips from build/package.ps1
+# Release zips from src/build/package.ps1
 dist/
 dkim-config-*.zip

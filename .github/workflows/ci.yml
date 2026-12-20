@@ -37,7 +37,7 @@ jobs:
 
       - name: Build, test and package
         shell: pwsh
-        run: ./build/build.ps1 -Configuration ${{ matrix.configuration }} -OutputPath dist
+        run: ./src/build/build.ps1 -Configuration ${{ matrix.configuration }} -OutputPath dist
 
       - name: Upload test results
         if: always()

@@ -1,8 +1,8 @@
 # Pester 5 tests for applying a b<major>.<minor>.<build>.<revision> branch version.
 
 BeforeAll {
-    $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-    . (Join-Path $repoRoot 'build\version.ps1')
+    $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+    . (Join-Path $repoRoot 'src\build\version.ps1')
 
     function script:New-DkimSignerVersionFixture {
         param([string]$Version)

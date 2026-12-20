@@ -5,7 +5,7 @@ BeforeAll {
     $configuration = $env:DKIM_TEST_CONFIGURATION
     if (-not $configuration) { $configuration = 'Debug' }
 
-    $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+    $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
     $cliBin = Join-Path $repoRoot "src\Configuration.DkimSigner.Cli\bin\$configuration"
     if (-not (Test-Path -LiteralPath (Join-Path $cliBin 'DkimSigner.Cli.dll'))) {
         throw "DkimSigner.Cli.dll was not found in $cliBin. Build $configuration first."

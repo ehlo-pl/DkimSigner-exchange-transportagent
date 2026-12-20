@@ -35,8 +35,8 @@ Reviewers may ask the contributor to walk through the change. If that walkthroug
 Testing has to match the change:
 
 - Documentation-only changes: read the updated pages and check the commands and links
-- Code, test, or project-file changes: build and test with `.\build\build.ps1 -Configuration Debug`, or the matching configuration
-- Packaging, installer, or release-file changes: run the full `.\build\build.ps1`
+- Code, test, or project-file changes: build and test with `.\src\build\build.ps1 -Configuration Debug`, or the matching configuration
+- Packaging, installer, or release-file changes: run the full `.\src\build\build.ps1`
 - Signing, settings reload, keys, sender trust, or install behavior: add or update focused tests, and run the relevant Exchange scenario when the behavior can only be shown on a server
 
 Passing CI helps. It does not replace a human review of the diff, and it does not replace tests for the behavior that changed.

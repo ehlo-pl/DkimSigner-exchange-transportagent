@@ -18,8 +18,8 @@ Import-Module $pester.Path -Force
 $env:DKIM_TEST_CONFIGURATION = $Configuration
 $pesterConfig = New-PesterConfiguration
 $pesterConfig.Run.Path = @(
-    (Join-Path $Root 'tests\DkimSigner.Commands.Tests.ps1'),
-    (Join-Path $Root 'tests\DkimSigner.Version.Tests.ps1')
+    (Join-Path $Root 'src\tests\DkimSigner.Commands.Tests.ps1'),
+    (Join-Path $Root 'src\tests\DkimSigner.Version.Tests.ps1')
 )
 $pesterConfig.Run.Exit = $false
 $pesterConfig.Output.Verbosity = 'Detailed'

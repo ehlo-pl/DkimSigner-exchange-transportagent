@@ -39,16 +39,33 @@ We recommend to set up SPF (http://www.open-spf.org/) and DMARC (https://dmarc.o
 
 Documentation for 3.5.x is in the [`docs`](docs/Home.md) folder. The original [Wiki](https://github.com/Pro/dkim-exchange/wiki) still covers 3.4.0 and earlier.
 
-AI tools may be used when contributing. A person still has to review the change and show that it was tested. The migration from 3.4.0 (2022) to 3.5+ was done that way. See [AI usage](AI.md).
+AI tools may be used when contributing. A person still has to review the change and show that it was tested. The migration from 3.4.0 (2022) to 3.5+ was done that way. See [AI usage](docs/AI.md).
+
+## Repository structure
+
+* [`.github/`](.github/) — CI, tag-driven release, Dependabot, and the [security policy](.github/SECURITY.md)
+* [`docs/`](docs/Home.md) — operator and contributor documentation
+* [`src/Exchange.DkimSigner/`](src/Exchange.DkimSigner/) — Exchange routing agent, DKIM signing, settings, logging, and key helpers
+* [`src/Configuration.DkimSigner.Cli/`](src/Configuration.DkimSigner.Cli/) — configuration library used by the PowerShell module
+* [`src/powershell/`](src/powershell/) — `DkimSigner` PowerShell module sources
+* [`src/shared/`](src/shared/) — sources compiled into both the agent and the configuration library
+* [`src/build/`](src/build/) — build, documentation, package, and SBOM scripts
+* [`src/tests/`](src/tests/) — MSTest, Pester, the integration lab script, and test-only keys
+* [`src/assets/`](src/assets/) — unversioned CycloneDX SBOM kept for git history
+* [`DkimSigner.sln`](DkimSigner.sln) — Visual Studio solution
+* [`AGENTS.md`](AGENTS.md) — notes for coding agents
+* [`LICENSE`](LICENSE) — LGPL
+
+The release zip contains one `DkimSigner` folder with the PowerShell module, `ExchangeDkimSigner.dll`, and `DkimSigner.Cli.dll`.
 
 ## Building
 
 You need Visual Studio 2022 or its Build Tools, the .NET Framework 4.8 targeting pack and the .NET SDK. Run in PowerShell:
 
 ```powershell
-.\build\build.ps1
+.\src\build\build.ps1
 ```
 
-This builds the solution, runs the tests and creates `dist\DkimSigner-Exchange-<version>.zip`. The zip contains the `DkimSigner` PowerShell module. `ExchangeDkimSigner.dll` and `DkimSigner.Cli.dll` are inside that module. The documentation is one HTML file in the module folder, named `DkimSigner-Exchange-<version>.html`. The same folder contains the CycloneDX SBOM `DkimSigner-Exchange-<version>.cdx.json`. Packaging also writes `assets\DkimSigner-Exchange.cdx.json` without a version in the file name. Install with `Import-Module .\DkimSigner\DkimSigner.psd1` and `Install-DkimSigner` (install folder remains the same).
+This builds the solution, runs the tests and creates `dist\DkimSigner-Exchange-<version>.zip`. The zip contains the `DkimSigner` PowerShell module. `ExchangeDkimSigner.dll` and `DkimSigner.Cli.dll` are inside that module. The documentation is one HTML file in the module folder, named `DkimSigner-Exchange-<version>.html`. The same folder contains the CycloneDX SBOM `DkimSigner-Exchange-<version>.cdx.json`. Packaging also writes `src\assets\DkimSigner-Exchange.cdx.json` without a version in the file name. Install with `Import-Module .\DkimSigner\DkimSigner.psd1` and `Install-DkimSigner` (install folder remains the same).
 
 GitHub Actions runs the same script. The package is attached to each workflow run.
