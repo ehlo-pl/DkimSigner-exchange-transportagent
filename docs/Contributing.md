@@ -1,4 +1,4 @@
-:tada::+1: First of all, thank you for contributing! :+1::tada:
+First of all, thank you for contributing!
 
 This document contains guidelines and helpful information for contributing to the dkim-exchange project.
 
