@@ -12,5 +12,5 @@
 * [Transport agent internals](tranport-agent-internals.md)
 * [Troubleshooting](Troubleshooting.md)
 * [Contributing](Contributing.md)
-* [AI usage](AI.md)
+* [Code of Conduct](../.github/CODE_OF_CONDUCT.md)
 * [Security policy](../.github/SECURITY.md)

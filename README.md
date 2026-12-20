@@ -39,11 +39,11 @@ We recommend to set up SPF (http://www.open-spf.org/) and DMARC (https://dmarc.o
 
 Documentation for 3.5.x is in the [`docs`](docs/Home.md) folder. The original [Wiki](https://github.com/Pro/dkim-exchange/wiki) still covers 3.4.0 and earlier.
 
-AI tools may be used when contributing. A person still has to review the change and show that it was tested. The migration from 3.4.0 (2022) to 3.5+ was done that way. See [AI usage](docs/AI.md).
+AI tools may be used when contributing. A person still has to review the change and show that it was tested. The migration from 3.4.0 (2022) to 3.5+ was done that way. See the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 ## Repository structure
 
-* [`.github/`](.github/) — CI, tag-driven release, Dependabot, and the [security policy](.github/SECURITY.md)
+* [`.github/`](.github/) — CI, tag-driven release, Dependabot, the [Code of Conduct](.github/CODE_OF_CONDUCT.md), and the [security policy](.github/SECURITY.md)
 * [`docs/`](docs/Home.md) — operator and contributor documentation
 * [`src/Exchange.DkimSigner/`](src/Exchange.DkimSigner/) — Exchange routing agent, DKIM signing, settings, logging, and key helpers
 * [`src/Configuration.DkimSigner.Cli/`](src/Configuration.DkimSigner.Cli/) — configuration library used by the PowerShell module
