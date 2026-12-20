@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:8542bb69-30f0-46cb-86f0-860eb15e810a",
+  "serialNumber": "urn:uuid:26d345c3-18c0-44ac-9d4c-0eccd599478c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-20T15:43:06Z",
+    "timestamp": "2026-12-20T15:44:42Z",
     "tools": [
       {
         "name": "src/build/sbom.ps1",

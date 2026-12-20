@@ -35,7 +35,7 @@ Only the draft job can write to the repository, and it uses GitHub CLI and the d
 
 A tag push requires the tag to exist already. A manual run creates the tag at the commit that was built when the tag is missing. If a draft for that tag already exists, the workflow replaces the zip and sums file. If that release is already published, the workflow stops.
 
-From a local branch, `.\src\build\enforce-gh-release.ps1 <version>` checks the branch, runs `src\build\build.ps1`, and uses GitHub CLI to make sure that release has the zip and `SHA256SUMS.txt`.
+From a local branch, `.\src\build\enforce-gh-release.ps1 <version>` checks the branch, runs `src\build\build.ps1`, and uses GitHub CLI to make sure that release has the zip and `SHA256SUMS.txt`. When the release is still a draft, the script prints the check and publish commands.
 
 Release runs do not cancel each other. One release finishes before the next one starts.
 

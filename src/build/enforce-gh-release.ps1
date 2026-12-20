@@ -10,6 +10,7 @@
     DkimSigner-Exchange-<version>.zip and SHA256SUMS.txt.
 
     Publishing the draft stays a separate step unless -Publish is set.
+    At each stop the script prints the exact gh commands for the next step.
 
 .EXAMPLE
     .\src\build\enforce-gh-release.ps1 3.5.0.11
@@ -72,6 +73,19 @@ function Get-DkimSignerSourceVersion {
     return $match.Groups[1].Value
 }
 
+function Write-DkimSignerReleaseReminder {
+    param(
+        [Parameter(Mandatory = $true)][string]$Title,
+        [Parameter(Mandatory = $true)][string[]]$Lines
+    )
+
+    Write-Host ''
+    Write-Host $Title
+    foreach ($line in $Lines) {
+        Write-Host "  $line"
+    }
+}
+
 function Get-DkimSignerReleaseRun {
     param(
         [Parameter(Mandatory = $true)][string]$Repo,
@@ -130,6 +144,12 @@ if ($LASTEXITCODE -ne 0) {
 $repo = "$(Invoke-DkimSignerGh @('repo', 'view', '--json', 'nameWithOwner', '--jq', '.nameWithOwner'))".Trim()
 if (-not $repo) { throw 'Could not read the GitHub repository name.' }
 Write-Host "GitHub repository: $repo"
+Write-DkimSignerReleaseReminder -Title 'This run will:' -Lines @(
+    "1. Build and test locally with src\build\build.ps1",
+    "2. Push tag $tag if it is not on GitHub yet",
+    "3. Wait until the Release workflow attaches $zipName and SHA256SUMS.txt",
+    "4. Stop at the draft, unless -Publish is set"
+)
 
 Write-Host "Building Release package for $Version"
 & (Join-Path $PSScriptRoot 'build.ps1') -Configuration Release -OutputPath (Join-Path $root 'dist')
@@ -195,6 +215,10 @@ if (-not $run) {
     throw "Release workflow for $tag was not found."
 }
 
+Write-DkimSignerReleaseReminder -Title 'Watch the Release workflow with:' -Lines @(
+    "gh run watch $($run.databaseId) --repo $repo --exit-status",
+    "gh run view $($run.databaseId) --repo $repo"
+)
 Write-Host "Watching Release run $($run.databaseId)"
 Invoke-DkimSignerGh @('run', 'watch', "$($run.databaseId)", '--repo', $repo, '--exit-status') | Out-Null
 
@@ -209,15 +233,46 @@ if ($assetNames -notcontains $zipName -or $assetNames -notcontains 'SHA256SUMS.t
 
 Write-Host "Release $tag has $zipName and SHA256SUMS.txt"
 
+$viewCommand = "gh release view $tag --repo $repo"
+$publishCommand = "gh release edit $tag --repo $repo --draft=false --prerelease"
+$stableCommand = "gh release edit $tag --repo $repo --prerelease=false"
+
 if ($Publish) {
     if ($release.isDraft) {
         Write-Host "Publishing $tag as a pre-release"
         Invoke-DkimSignerGh @('release', 'edit', $tag, '--repo', $repo, '--draft=false', '--prerelease') | Out-Null
+        Write-DkimSignerReleaseReminder -Title "Published $tag as a pre-release. Next commands:" -Lines @(
+            "Check the public release:",
+            $viewCommand,
+            "After the Edge Transport test, mark it as a normal release:",
+            $stableCommand
+        )
     }
     else {
         Write-Host "Release $tag is already published"
+        Write-DkimSignerReleaseReminder -Title 'Next commands:' -Lines @(
+            $viewCommand,
+            "After the Edge Transport test, if it is still a pre-release:",
+            $stableCommand
+        )
     }
 }
 elseif ($release.isDraft) {
-    Write-Host "Release $tag is still a draft. Check it, then publish with: gh release edit $tag --repo $repo --draft=false --prerelease"
+    Write-DkimSignerReleaseReminder -Title "Release $tag is still a draft. Nobody can download it yet." -Lines @(
+        "1. Check the draft and confirm both files are there:",
+        $viewCommand,
+        "2. Publish it as a pre-release with this exact command:",
+        $publishCommand,
+        "3. Check again; draft should be false:",
+        $viewCommand,
+        "4. After the Edge Transport test, mark it as a normal release:",
+        $stableCommand
+    )
+}
+else {
+    Write-DkimSignerReleaseReminder -Title "Release $tag is already published. Next commands:" -Lines @(
+        $viewCommand,
+        "After the Edge Transport test, if it is still a pre-release:",
+        $stableCommand
+    )
 }
