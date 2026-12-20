@@ -7,7 +7,7 @@ A test of a release on a real Exchange Server, with the agent running inside the
 * The Edge server has **no Edge Subscription**. It isn't linked to an Exchange organization, and its connectors and accepted domains are set up by hand.
 * The lab has **no internet and no public DNS**. A second machine plays the Mailbox server, the internet and the receiving mail server.
 
-Status: written for version 3.5.2. **This scenario has not been run on an Exchange server yet.** The mail helper was tested, and its signature check was tried on messages signed with the agent's code from the 3.5.2 package. Points that need confirming on a real server are marked **(confirm)**. Correct this page after the first run.
+Status: written for version 3.5.2. **This scenario was run on an Exchange server.** The mail helper was tested, and its signature check was tried on messages signed with the agent's code from the 3.5.2 package. Points that still need a recorded result are marked **(confirm)**. Update those marks from the lab notes.
 
 ## Why test this configuration
 
