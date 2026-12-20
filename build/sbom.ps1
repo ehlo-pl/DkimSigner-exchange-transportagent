@@ -4,7 +4,8 @@
 
 .DESCRIPTION
     Reads the files that will go into the release zip and writes a CycloneDX 1.5 JSON file.
-    package.ps1 calls this after the module folder is staged.
+    package.ps1 calls this after the module folder is staged, then copies the same SBOM to
+    assets\DkimSigner-Exchange.cdx.json so the file name stays stable in git history.
 
 .EXAMPLE
     .\build\sbom.ps1 -ModulePath C:\stage\DkimSigner -Version 3.5.0.3 -OutputFile C:\stage\DkimSigner\DkimSigner-Exchange-3.5.0.3.cdx.json
@@ -180,4 +181,6 @@ $bom = [ordered]@{
 }
 
 $json = $bom | ConvertTo-Json -Depth 8
+$outputDirectory = Split-Path -Parent $OutputFile
+if ($outputDirectory) { New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null }
 [IO.File]::WriteAllText($OutputFile, $json + "`n")

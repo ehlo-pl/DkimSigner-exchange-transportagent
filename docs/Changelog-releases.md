@@ -2,7 +2,7 @@
 
 | Release Date | Version | Change(s) |
 | :--- | :----: | :---- |
-| 20.12.2026 | unreleased | Document the signing-domain lifecycle with Exchange Admin, DNS Admin, and Domain Owner roles, including TXT and CNAME publication. Point repository links at `ehlo-pl/DkimSigner-exchange-transportagent`. Release packages are named `DkimSigner-Exchange-<version>.zip`. |
+| 20.12.2026 | unreleased | Document the signing-domain lifecycle with Exchange Admin, DNS Admin, and Domain Owner roles, including TXT and CNAME publication. Point repository links at `ehlo-pl/DkimSigner-exchange-transportagent`. Release packages are named `DkimSigner-Exchange-<version>.zip`. Packaging also writes `assets/DkimSigner-Exchange.cdx.json` so the SBOM history stays on one file name. |
 | 19.12.2026 | 3.5.0.7 | `Get-DkimSignerDomain` can filter by `-Domain` or by `-PrivateKeyFile` / `-Key`. |
 | 19.12.2026 | 3.5.0.5 | `Set-DkimSignerDomain` checks that the private key file exists and contains a key before it writes the domain, and reports an error that names the domain and the key path. `New-DkimSignerDomain` and `Add-DkimSignerDomain` are aliases of that command. |
 | 19.12.2026 | 3.5.0.2 | Fix: `Install-DkimSigner` from an extracted module folder failed with `Missing --zip.` after stopping transport. Package cleanup and discard no longer require a zip path. Fix: `Uninstall-DkimSigner` finds the `Exchange DkimSigner` agent, disables it, and then uninstalls it. |

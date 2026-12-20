@@ -8,6 +8,7 @@
       SHA256SUMS.txt                         hash of that zip
 
     The zip also contains a CycloneDX SBOM, DkimSigner-Exchange-<version>.cdx.json, generated from the staged module files.
+    The same SBOM is also written to assets\DkimSigner-Exchange.cdx.json, without a version in the file name.
 
     Fails if a required file is missing or the configuration library and the agent have different versions.
 
@@ -86,6 +87,9 @@ try {
     Copy-Item (Join-Path $root 'src\powershell\DkimSigner.psm1'), (Join-Path $root 'src\powershell\DkimSigner.psd1') $module
     & (Join-Path $PSScriptRoot 'docs.ps1') -Source $root -OutputFile (Join-Path $module "$name.html")
     & (Join-Path $PSScriptRoot 'sbom.ps1') -ModulePath $module -Version $versions[0] -OutputFile (Join-Path $module "$name.cdx.json")
+    $historyDir = Join-Path $root 'assets'
+    New-Item -ItemType Directory -Force -Path $historyDir | Out-Null
+    Copy-Item -LiteralPath (Join-Path $module "$name.cdx.json") -Destination (Join-Path $historyDir 'DkimSigner-Exchange.cdx.json') -Force
     [IO.Compression.ZipFile]::CreateFromDirectory($stage, $fullZip, 'Optimal', $false)
 }
 finally {

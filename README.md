@@ -47,6 +47,6 @@ You need Visual Studio 2022 or its Build Tools, the .NET Framework 4.8 targeting
 .\build\build.ps1
 ```
 
-This builds the solution, runs the tests and creates `dist\DkimSigner-Exchange-<version>.zip`. The zip contains the `DkimSigner` PowerShell module. `ExchangeDkimSigner.dll` and `DkimSigner.Cli.dll` are inside that module. The documentation is one HTML file in the module folder, named `DkimSigner-Exchange-<version>.html`. The same folder contains the CycloneDX SBOM `DkimSigner-Exchange-<version>.cdx.json`. Install with `Import-Module .\DkimSigner\DkimSigner.psd1` and `Install-DkimSigner` (install folder remains the same).
+This builds the solution, runs the tests and creates `dist\DkimSigner-Exchange-<version>.zip`. The zip contains the `DkimSigner` PowerShell module. `ExchangeDkimSigner.dll` and `DkimSigner.Cli.dll` are inside that module. The documentation is one HTML file in the module folder, named `DkimSigner-Exchange-<version>.html`. The same folder contains the CycloneDX SBOM `DkimSigner-Exchange-<version>.cdx.json`. Packaging also writes `assets\DkimSigner-Exchange.cdx.json` without a version in the file name. Install with `Import-Module .\DkimSigner\DkimSigner.psd1` and `Install-DkimSigner` (install folder remains the same).
 
 GitHub Actions runs the same script. The package is attached to each workflow run.
