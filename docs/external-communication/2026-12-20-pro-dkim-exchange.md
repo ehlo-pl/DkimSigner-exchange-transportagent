@@ -1,10 +1,8 @@
 # Draft: note to the Pro/dkim-exchange team
 
-Status: draft. Not sent.
+Status: already sent, https://github.com/Pro/dkim-exchange/issues/399 - 
 
-Suggested channel: a GitHub issue on [Pro/dkim-exchange](https://github.com/Pro/dkim-exchange/issues), or a direct note to [@Pro](https://github.com/Pro), the repository owner named in the 15 May 2023 notice.
-
-Suggested subject or issue title:
+channel: a GitHub issue on [Pro/dkim-exchange](https://github.com/Pro/dkim-exchange/issues)
 
 Thank you for Exchange DKIM Signer, and a note about a separate 3.5 continuation
 
