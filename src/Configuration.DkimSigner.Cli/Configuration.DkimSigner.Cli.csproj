@@ -79,7 +79,7 @@
     </PackageReference>
     <!-- Same MimeKit version as the other programs, so the shared zip gets one System.Buffers.dll. -->
     <PackageReference Include="MimeKit">
-      <Version>5.1.1</Version>
+      <Version>5.2.1</Version>
     </PackageReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
